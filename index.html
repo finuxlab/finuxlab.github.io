@@ -48,9 +48,10 @@ button,input{font:inherit;color:inherit}a{color:inherit}
 .c-hero{font-size:clamp(24px,4.4vw,40px);line-height:1.32;font-weight:800;letter-spacing:-.03em;color:var(--navy);margin:14px 0;white-space:pre-line;word-break:keep-all}
 .c-key{font-size:16px;line-height:1.7;color:var(--sub);margin:0 0 20px;border-left:3px solid var(--blue);padding-left:12px;max-width:66ch;word-break:keep-all}
 .box{background:var(--soft);border-radius:24px;padding:6px 20px;list-style:none;margin:0}
-.box li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0}
+.box li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0}
 .box li+li{border-top:1px solid var(--line)}
-.ic{width:40px;height:40px;border-radius:50%;display:grid;place-content:center;color:#fff;font-size:16px;font-weight:800;margin-top:2px}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1;margin-top:2px}
+.ic b{display:block;font-size:17px;font-weight:800;margin-top:1px}
 .box .c{font-size:12px;color:var(--sub)}
 .box .n{font-size:26px;line-height:1.2;font-weight:800;color:var(--blue);letter-spacing:-.02em;margin:2px 0 4px;word-break:keep-all}
 .box .t{font-size:17px;font-weight:800;line-height:1.45;color:var(--navy);word-break:keep-all}
@@ -129,9 +130,9 @@ function match(d){if(tag!=='전체'&&!d.tags.includes(tag))return false;const h=
 function snip(d){const w=words()[0];if(!w)return'';const t=d.text||'';const i=t.toLowerCase().indexOf(w);if(i<0)return'';const a=Math.max(0,i-28),s=t.slice(a,i+w.length+40);const j=s.toLowerCase().indexOf(w);return `<p class="snip">${a?'…':''}${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+w.length))}</mark>${esc(s.slice(j+w.length))}…</p>`}
 function cover(){const d=data[0];if(!d)return;
  {const [,mm,dd]=d.date.split('-');$('#cmeta').textContent=innerWidth<600?`${no(d)} · ${mm}.${dd} ${d.dow}`:`${no(d)} · ${label(d)} · 수집 ${d.period}`}$('#chero').textContent=hero(d);$('#ckey').textContent=d.key||'';
- $('#cfour').innerHTML=four(d).map((f,i)=>`<li><div class="ic" style="background:${ICS[i]}" aria-label="${i<3?'TOP '+(i+1):'추가'}">${i<3?i+1:'+'}</div><div><div class="c">${esc(f[0])}</div><div class="n">${esc(f[1])}</div><div class="t">${esc(line(d,i,f))}</div></div></li>`).join('');
+ $('#cfour').innerHTML=four(d).map((f,i)=>`<li><div class="ic" style="background:${ICS[i]}" aria-label="${i<3?'TOP '+(i+1):'추가'}">${i<3?`TOP<b>${i+1}</b>`:'<b>+</b>'}</div><div><div class="c">${esc(f[0])}</div><div class="n">${esc(f[1])}</div><div class="t">${esc(line(d,i,f))}</div></div></li>`).join('');
  $('#copen').href=d.file}
-function card(d){const dd=d.date.split('-')[2];return `<a class="iss" href="${esc(d.file)}"><div class="i-top"><div class="dt" style="background:${pal(d)[0]};color:${pal(d)[1]}"><small>${DOW[d.dow]||''}</small><b>${esc(dd)}</b></div><div><div class="i-meta">${no(d)} · ${esc(label(d))}</div><h3 class="i-hero">${esc(hero(d))}</h3></div></div><ul class="i-sum">${four(d).map((f,i)=>`<li><span class="k">${i<3?'TOP '+(i+1):'+'}</span><span class="c">${esc(f[0])} · <b>${esc(f[1])}</b></span><span class="t">${esc(line(d,i,f))}</span></li>`).join('')}</ul>${d.key?`<p class="i-key">${esc(d.key)}</p>`:''}${q?snip(d):''}</a>`}
+function card(d){const dd=d.date.split('-')[2];return `<a class="iss" href="${esc(d.file)}"><div class="i-top"><div class="dt" style="background:${pal(d)[0]};color:${pal(d)[1]}"><small>VOL</small><b>${String(d.vol).padStart(2,'0')}</b></div><div><div class="i-meta">${esc(label(d))} · 수집 ${esc(d.period)}</div><h3 class="i-hero">${esc(hero(d))}</h3></div></div><ul class="i-sum">${four(d).map((f,i)=>`<li><span class="k">${i<3?'TOP '+(i+1):'+'}</span><span class="c">${esc(f[0])} · <b>${esc(f[1])}</b></span><span class="t">${esc(line(d,i,f))}</span></li>`).join('')}</ul>${d.key?`<p class="i-key">${esc(d.key)}</p>`:''}${q?snip(d):''}</a>`}
 function chips(){$('#chips').innerHTML=TAGS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tag}">${t}</button>`).join('')}
 function render(){
  const searching=!!q||tag!=='전체';
