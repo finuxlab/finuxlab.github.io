@@ -48,12 +48,12 @@ button,input{font:inherit;color:inherit}a{color:inherit}
 .c-hero{font-size:clamp(24px,4.4vw,40px);line-height:1.32;font-weight:800;letter-spacing:-.03em;color:var(--navy);margin:14px 0;white-space:pre-line;word-break:keep-all}
 .c-key{font-size:16px;line-height:1.7;color:var(--sub);margin:0 0 20px;border-left:3px solid var(--blue);padding-left:12px;max-width:66ch;word-break:keep-all}
 .box{background:var(--soft);border-radius:24px;padding:6px 20px;list-style:none;margin:0}
-.box li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0}
+.box li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0}
 .box li+li{border-top:1px solid var(--line)}
-.ic{width:52px;height:52px;border-radius:50%;display:grid;place-content:center;color:#fff;font-size:10px;line-height:1.1;text-align:center;font-weight:700}
-.ic b{display:block;font-size:18px;font-weight:800}
-.box .c{font-size:13px;color:var(--sub)}.box .c em{font-style:normal;color:var(--blue);font-weight:700}
-.box .t{font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all}
+.ic{width:40px;height:40px;border-radius:50%;display:grid;place-content:center;color:#fff;font-size:16px;font-weight:800;margin-top:2px}
+.box .c{font-size:12px;color:var(--sub)}
+.box .n{font-size:26px;line-height:1.2;font-weight:800;color:var(--blue);letter-spacing:-.02em;margin:2px 0 4px;word-break:keep-all}
+.box .t{font-size:17px;font-weight:800;line-height:1.45;color:var(--navy);word-break:keep-all}
 .c-btn{display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:16px;min-height:54px;font-weight:700;text-decoration:none;margin-top:14px}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.cols{grid-template-columns:1fr;gap:0}}
@@ -86,8 +86,8 @@ button,input{font:inherit;color:inherit}a{color:inherit}
 .i-sum li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 0}
 .i-sum li+li{border-top:1px solid var(--line)}
 .i-sum .k{grid-row:1/3;align-self:start;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-l);border-radius:999px;padding:2px 8px;margin-top:2px}
-.i-sum .c{grid-column:2;font-size:12px;color:var(--sub)}.i-sum .c b{color:var(--blue)}
-.i-sum .t{grid-column:2;font-size:15px;line-height:1.5;word-break:keep-all}
+.i-sum .c{grid-column:2;font-size:12px;color:var(--sub)}.i-sum .c b{color:var(--blue);font-size:14px;font-weight:800}
+.i-sum .t{grid-column:2;font-size:16px;line-height:1.5;font-weight:700;color:var(--navy);word-break:keep-all}
 .i-key{font-size:14px;line-height:1.6;padding:12px 18px 18px;margin:0;color:var(--sub);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .snip{font-size:13px;color:var(--sub);background:var(--bg);padding:8px 12px;margin:0 12px 14px;border-radius:12px}
 .snip mark{background:none;color:var(--blue);font-weight:700}
@@ -123,7 +123,7 @@ function match(d){if(tag!=='전체'&&!d.tags.includes(tag))return false;const h=
 function snip(d){const w=words()[0];if(!w)return'';const t=d.text||'';const i=t.toLowerCase().indexOf(w);if(i<0)return'';const a=Math.max(0,i-28),s=t.slice(a,i+w.length+40);const j=s.toLowerCase().indexOf(w);return `<p class="snip">${a?'…':''}${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+w.length))}</mark>${esc(s.slice(j+w.length))}…</p>`}
 function cover(){const d=data[0];if(!d)return;
  $('#cmeta').textContent=`${no(d)} · ${label(d)} · 수집 ${d.period}`;$('#chero').textContent=hero(d);$('#ckey').textContent=d.key||'';
- $('#cfour').innerHTML=four(d).map((f,i)=>`<li><div class="ic" style="background:${ICS[i]}">${i<3?`TOP<b>${i+1}</b>`:'<b>+</b>'}</div><div><div class="c">${esc(f[0])} · <em>${esc(f[1])}</em></div><div class="t">${esc(line(d,i,f))}</div></div></li>`).join('');
+ $('#cfour').innerHTML=four(d).map((f,i)=>`<li><div class="ic" style="background:${ICS[i]}" aria-label="${i<3?'TOP '+(i+1):'추가'}">${i<3?i+1:'+'}</div><div><div class="c">${esc(f[0])}</div><div class="n">${esc(f[1])}</div><div class="t">${esc(line(d,i,f))}</div></div></li>`).join('');
  $('#copen').href=d.file}
 function card(d){const dd=d.date.split('-')[2];return `<a class="iss" href="${esc(d.file)}"><div class="i-top"><div class="dt"><small>${DOW[d.dow]||''}</small><b>${esc(dd)}</b></div><div><div class="i-meta">${no(d)} · ${esc(label(d))}</div><h3 class="i-hero">${esc(hero(d))}</h3></div></div><ul class="i-sum">${four(d).map((f,i)=>`<li><span class="k">${i<3?'TOP '+(i+1):'+'}</span><span class="c">${esc(f[0])} · <b>${esc(f[1])}</b></span><span class="t">${esc(line(d,i,f))}</span></li>`).join('')}</ul>${d.key?`<p class="i-key">${esc(d.key)}</p>`:''}${q?snip(d):''}</a>`}
 function chips(){$('#chips').innerHTML=TAGS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tag}">${t}</button>`).join('')}
