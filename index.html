@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINTECH AI UX BRIEFING 아카이브</title>
+<meta name="claude:search" content="금융 AI·UX 뉴스레터 FINTECH AI UX BRIEFING의 지난 호를 모아 보는 아카이브입니다. 최신 호의 헤드라인, 핵심 한 줄, 4컷 요약 숫자를 단색 표지에 크게 보여 주고, 아래에 지난 호 요약 카드가 이어지며, 본문 전체 검색과 주제 필터가 있습니다. 매거진 스타일의 에디토리얼 레이아웃, 뉴스레터 보관함, 백이슈 목록과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#F2F2F2);--sub:light-dark(#666,#A8A8A8);--line:light-dark(#111,#F2F2F2);--soft:light-dark(#F3F3F1,#1C1C1C);--hit:#2B6BF3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}a{color:inherit}
+.num{font-family:"Archivo","Noto Sans KR",sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mark i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:13px}
+.mark span{display:flex;flex-direction:column;line-height:1.2}
+.mark b{font-size:15px;font-weight:900}.mark small{font-size:11px;color:var(--sub)}
+.sbox{flex:1;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--sub);min-height:44px}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox input{flex:1;border:0;background:none;outline:0;font-size:16px;padding:8px 0}
+.sbox button{border:0;background:none;min-width:36px;min-height:36px;cursor:pointer;color:var(--sub);font-size:18px;display:none}
+.sbox.has button{display:block}
+@media(max-width:560px){.mark span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#" id="home" aria-label="처음으로"><i class="num">FU</i><span><b>FIN·UX ARCHIVE</b><small>by FinUXLab.ai</small></span></a>
+ <label class="sbox" id="sbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="본문 전체 검색 · 삼성생명, 애플페이, 헬스" autocomplete="off" aria-label="검색"><button type="button" id="qx" aria-label="검색어 지우기">✕</button></label>
+</div></header>
+
+<style>
+.cover{color:#fff}
+.cover .wrap{padding-top:22px;padding-bottom:30px}
+.c-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px}
+.c-meta .no{font-size:15px;background:#fff;color:#111;padding:2px 10px;border-radius:999px}
+.c-meta .by{margin-left:auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 10px;font-size:12px}
+.c-hero{font-size:clamp(28px,5vw,50px);line-height:1.22;font-weight:900;letter-spacing:-.03em;margin:22px 0 14px;white-space:pre-line;word-break:keep-all}
+.c-key{font-size:clamp(16px,1.8vw,19px);line-height:1.65;max-width:62ch;margin:0;opacity:.95;word-break:keep-all}
+.c-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 20px;padding:0;list-style:none}
+.c-four li{background:rgba(255,255,255,.13);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.c-four li:first-child{background:#fff;color:#111}
+.c-four .cat{font-size:12px;opacity:.85;display:flex;justify-content:space-between;gap:6px}
+.c-four .cat em{font-style:normal;font-weight:700;white-space:nowrap;flex:none}
+.c-four .big{font-size:clamp(26px,3.4vw,40px);line-height:1.1;word-break:keep-all}
+.c-four li:first-child .big{color:var(--cc)}
+.c-four .d{font-size:14px;line-height:1.5;word-break:keep-all}
+.c-btn{display:inline-flex;align-items:center;background:#fff;color:#111;border-radius:999px;padding:0 24px;min-height:50px;font-weight:700;text-decoration:none}
+@media(max-width:860px){.c-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.c-four li{padding:12px}.c-four .d{font-size:13px}}
+</style>
+<section class="cover" id="cover" aria-label="최신 호"><div class="wrap">
+ <div class="c-meta"><span class="no num" id="cno">No.—</span><span id="cmeta"></span><span class="by">FinUXLab.ai 자동 생성</span></div>
+ <h1 class="c-hero" id="chero">불러오는 중…</h1>
+ <p class="c-key" id="ckey"></p>
+ <ul class="c-four" id="cfour"></ul>
+ <a class="c-btn" id="copen" href="#">이번 호 전체 읽기 →</a>
+</div></section>
+
+<style>
+.filters{border-bottom:1px solid var(--soft)}
+.filters .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:14px;padding-bottom:14px;scrollbar-width:none}
+.filters button{flex:none;border:1px solid var(--ink);background:none;border-radius:999px;padding:0 16px;min-height:40px;font-size:14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--line);margin:34px 0 18px;padding-bottom:8px}
+.head h2{margin:0;font-size:22px;font-weight:900}
+.head span{font-size:14px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 20px;padding-bottom:50px}
+.iss{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--soft);border-radius:16px;overflow:hidden;transition:transform .2s;background:var(--bg)}
+.iss:hover{transform:translateY(-3px)}
+.i-top{color:#fff;padding:16px 18px 18px}
+.i-meta{font-size:12px;display:flex;gap:8px;align-items:center;opacity:.95}
+.i-meta .num{font-size:14px;background:#fff;color:#111;border-radius:999px;padding:0 8px}
+.i-hero{font-size:20px;line-height:1.35;font-weight:900;margin:10px 0 0;white-space:pre-line;word-break:keep-all;letter-spacing:-.02em}
+.i-sum{list-style:none;margin:0;padding:6px 16px 4px}
+.i-sum li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.i-sum li:last-child{border-bottom:0}
+.i-sum .c{grid-column:2;font-size:12px;color:var(--sub)}.i-sum .c b{color:var(--cc)}
+.i-sum .k{grid-row:1/3;align-self:start;font-size:12px;font-weight:700;color:#fff;background:var(--cc);border-radius:6px;padding:1px 7px;margin-top:2px}
+.i-sum .t{grid-column:2;font-size:15px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.i-sum .t b{color:var(--cc)}
+.i-key{font-size:14px;line-height:1.6;padding:12px 16px 14px;background:var(--soft);margin:0;color:var(--ink);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.snip{font-size:13px;color:var(--sub);background:var(--soft);padding:8px 12px;margin:0 14px 14px;border-radius:8px}
+.snip mark{background:none;color:var(--hit);font-weight:700}
+.empty{padding:50px 0;text-align:center;color:var(--sub)}
+footer{border-top:2px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--sub);line-height:1.7}
+footer b{color:var(--ink)}
+</style>
+<nav class="filters" aria-label="주제"><div class="wrap" id="chips"></div></nav>
+<main class="wrap"><div class="head"><h2 id="htitle">지난 호</h2><span id="hcount"></span></div><div class="grid" id="out"></div></main>
+<footer><div class="wrap"><b>FinUXLab.ai</b>가 매주 수요일 금융 AI·UX 뉴스를 자동으로 수집·요약하고 원문과 대조해 생성합니다.<br>재구성 그림은 실제 앱 화면이 아닙니다 · 원문 링크 옆 QR 버튼으로 휴대폰에서 바로 열 수 있습니다.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#2B4BDB','#1B1B1B','#D9482B','#0F7A5C','#7A3FD1','#C28A00'];
+const TAGS=['전체','AI','UX','정책','보험','결제','헬스','해외','후속'];
+let data=[],tag='전체',q='';
+const no=d=>'No.'+String(d.vol).padStart(2,'0');
+const label=d=>{const [y,m,dd]=d.date.split('-');return `${y}.${m}.${dd} ${d.dow}`};
+const col=d=>COLORS[(d.vol-1)%COLORS.length];
+const four=d=>d.four||d.nums.map((n,i)=>[n[1],n[0],(d.top[i]||[])[1]||'']);
+const hero=d=>d.hero||d.title;
+const hay=d=>(d.title+' '+hero(d)+' '+(d.key||'')+' '+d.top.map(x=>x.join(' ')).join(' ')+' '+d.tags.join(' ')+' '+(d.text||'')).toLowerCase();
+const words=()=>q.toLowerCase().split(/\s+/).filter(Boolean);
+function match(d){if(tag!=='전체'&&!d.tags.includes(tag))return false;const h=hay(d);return words().every(w=>h.includes(w))}
+function snip(d){const w=words()[0];if(!w)return'';const t=d.text||'';const i=t.toLowerCase().indexOf(w);if(i<0)return'';const a=Math.max(0,i-28),s=t.slice(a,i+w.length+40);const j=s.toLowerCase().indexOf(w);return `<p class="snip">${a?'…':''}${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+w.length))}</mark>${esc(s.slice(j+w.length))}…</p>`}
+function cover(){const d=data[0];if(!d)return;const c=$('#cover');c.style.background=col(d);c.style.setProperty('--cc',col(d));
+ $('#cno').textContent=no(d);$('#cmeta').textContent=`${label(d)} · 수집 ${d.period}`;$('#chero').textContent=hero(d);$('#ckey').textContent=d.key||'';
+ $('#cfour').innerHTML=four(d).map((f,i)=>`<li><div class="cat"><span>${esc(f[0])}</span>${i<3?`<em>TOP ${i+1}</em>`:''}</div><div class="big num">${esc(f[1])}</div><div class="d">${esc(f[2])}</div></li>`).join('');
+ $('#copen').href=d.file}
+function sum(d){const f=four(d);return f.map((x,i)=>{const line=(d.top[i]&&d.top[i][1])||x[2];const lab=i<3?'TOP '+(i+1):'+';return `<li><span class="k">${lab}</span><span class="c">${esc(x[0])} · <b>${esc(x[1])}</b></span><span class="t">${esc(line)}</span></li>`}).join('')}
+function card(d){return `<a class="iss" href="${esc(d.file)}" style="--cc:${col(d)}"><div class="i-top" style="background:${col(d)}"><div class="i-meta"><span class="num">${no(d)}</span><span>${esc(label(d))}</span></div><h3 class="i-hero">${esc(hero(d))}</h3></div><ul class="i-sum">${sum(d)}</ul>${d.key?`<p class="i-key">${esc(d.key)}</p>`:''}${q?snip(d):''}</a>`}
+function chips(){$('#chips').innerHTML=TAGS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tag}">${t}</button>`).join('')}
+function render(){
+ const searching=!!q||tag!=='전체';
+ $('#cover').hidden=searching;
+ const list=searching?data.filter(match):data.slice(1);
+ $('#htitle').textContent=q?`‘${q}’ 검색 결과`:tag!=='전체'?`${tag} 관련 호`:'지난 호';
+ $('#hcount').textContent=searching?`${list.length}개 호`:`총 ${data.length}호`;
+ $('#sbox').classList.toggle('has',!!q);
+ $('#out').innerHTML=list.length?list.map(card).join(''):`<p class="empty">${searching?'조건에 맞는 호가 없습니다.':'지난 호가 쌓이면 여기에 표시됩니다.'}</p>`;
+}
+let t;$('#q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim();render();scrollTo({top:0})},120)});
+$('#q').addEventListener('compositionend',e=>{q=e.target.value.trim();render()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur()}});
+$('#qx').addEventListener('click',()=>{$('#q').value='';q='';render();$('#q').focus()});
+$('#home').addEventListener('click',e=>{e.preventDefault();$('#q').value='';q='';tag='전체';chips();render();scrollTo({top:0})});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;chips();render()});
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="issues/"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();location.href=a.getAttribute('href')},true);
+chips();
+fetch('issues.json').then(r=>r.json()).then(j=>{data=j.sort((a,b)=>b.id.localeCompare(a.id));
+ const m=location.hash.match(/^#v(\d{8})$/);const hit=m&&data.find(d=>d.id===m[1]);if(hit){location.replace(hit.file);return}
+ cover();render()}).catch(()=>{$('#out').innerHTML='<p class="empty">목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+}
+</script>
+</body>
+</html>

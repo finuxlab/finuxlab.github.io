@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank">
+<style id="site-resp">
+@media(max-width:800px){
+body{background:#F6F8FB!important}
+.wrap{width:100%!important}
+.head,.hero,.key,.four,.sec{margin-left:12px!important;margin-right:12px!important}
+.hero{padding:24px 20px 18px!important}.hh{font-size:24px!important;line-height:1.4!important}.hm{font-size:12px!important}
+.key p{font-size:16px!important}
+.fg,.gal{grid-template-columns:1fr!important}
+.card{padding:16px!important}
+.card.top,.top{flex-direction:column!important;gap:14px!important}
+.top .img{width:100%!important;max-width:380px;margin:0 auto}
+.img svg,.gal svg{width:100%!important;height:auto!important}
+.row,.ux,.brief .it,.bm .it{font-size:15px!important}
+.ttl{font-size:18px!important}
+.foot{padding:18px!important}
+}
+.lk{word-break:break-all}
+.qrb{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border:1px solid #2B6BF3;border-radius:999px;font-size:11px;color:#2B6BF3;background:#fff;cursor:pointer;vertical-align:middle;font-family:inherit;line-height:1.6}
+#sbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#111;color:#fff;font:14px/1.4 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#sbar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:0 12px;font-weight:700;flex:none}
+#sbar a[aria-disabled=true]{opacity:.3;pointer-events:none}
+#sbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#scred{max-width:760px;margin:14px auto 30px;padding:0 14px;font:12px/1.6 "Noto Sans KR",sans-serif;color:#5B6678;text-align:center}
+#scred b{color:#1B2A4A}
+#qrm{position:fixed;inset:0;background:rgba(15,21,34,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+#qrm.on{display:flex}
+#qrm .bx{background:#fff;border-radius:20px;padding:22px;max-width:340px;width:100%;text-align:center;color:#1B2A4A;font-family:inherit}
+#qrm .qr svg{width:100%;height:auto;display:block}
+#qrm .u{font-size:12px;color:#5B6678;word-break:break-all;margin:10px 0 14px}
+#qrm .t{font-size:15px;font-weight:700;margin-bottom:10px}
+#qrm button{min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700;cursor:pointer;font-family:inherit}
+#qrm .cp{background:#E8F0FF;color:#2B6BF3;margin-right:6px}#qrm .cl{background:#1B2A4A;color:#fff}
+</style><meta charset="utf-8"><title>FINTECH AI UX BRIEFING 2026.12.08</title>
+<style>body{margin:0;background:#EEF1F6}img{display:block;width:100%;max-width:760px;margin:0 auto}.note{max-width:760px;margin:10px auto;padding:0 14px;font:13px/1.5 sans-serif;color:#5B6678}</style></head>
+<body><nav id="sbar" aria-label="아카이브 이동"><a href="../index.html" target="_self" aria-label="아카이브 목록">← 목록</a><b>No.02 · 12.08 화</b><a id="sprev" href="#" target="_self" aria-label="이전 호" aria-disabled="true">‹</a><a id="snext" href="#" target="_self" aria-label="다음 호" aria-disabled="true">›</a></nav><img src="20261208.jpg" alt="FIN·UX Vol.02 2026.12.08 브리핑 전체 이미지"><p class="note">이 호는 이미지로 보관되어 있어 두 손가락으로 확대해서 보세요. 원문 링크는 같은 기사 제목으로 검색하면 찾을 수 있습니다.</p><p id="scred"><b>FinUXLab.ai</b>가 자동으로 수집·요약하고 원문과 대조해 생성한 브리핑입니다 · 재구성 그림은 실제 앱 화면이 아닙니다</p><div id="qrm" role="dialog" aria-modal="true" aria-label="원문 QR"><div class="bx"><div class="t">휴대폰 카메라로 스캔하세요</div><div class="qr" id="qrv"></div><div class="u" id="qru"></div><button class="cp" type="button" id="qrc">링크 복사</button><button class="cl" type="button" id="qrx">닫기</button></div></div>
+<script src="qrcode.js"></script>
+<script>
+{
+const m=document.getElementById('qrm');
+function show(u){try{const q=qrcode(0,'M');q.addData(u);q.make();document.getElementById('qrv').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){document.getElementById('qrv').textContent='QR을 만들 수 없습니다'}document.getElementById('qru').textContent=u;m.classList.add('on')}
+document.querySelectorAll('a[href^="http"]').forEach(a=>{const b=document.createElement('button');b.type='button';b.className='qrb';b.textContent='QR';b.setAttribute('aria-label','원문 QR 보기');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(a.href)});a.after(b)});
+document.getElementById('qrx').addEventListener('click',()=>m.classList.remove('on'));
+m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
+document.getElementById('qrc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('qru').textContent);e.target.textContent='복사됨'}catch(_){e.target.textContent='길게 눌러 복사'}setTimeout(()=>e.target.textContent='링크 복사',1500)});
+}
+</script><script>
+{
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#sbar a');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(a.getAttribute('aria-disabled')!=='true')location.href=a.getAttribute('href')},true);
+const id=location.pathname.split('/').pop().replace('.html','');
+fetch('../issues.json').then(r=>r.json()).then(L=>{L.sort((a,b)=>b.id.localeCompare(a.id));const i=L.findIndex(x=>x.id===id);
+const set=(el,x)=>{if(!x)return;el.href='../'+x.file;el.setAttribute('aria-disabled','false')};
+set(document.getElementById('sprev'),L[i+1]);set(document.getElementById('snext'),L[i-1])}).catch(()=>{});
+}
+</script></body></html>
