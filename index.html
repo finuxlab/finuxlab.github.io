@@ -49,7 +49,6 @@ button,input{font:inherit;color:inherit}a{color:inherit}
 .c-key{font-size:16px;line-height:1.7;color:var(--sub);margin:0 0 20px;border-left:3px solid var(--blue);padding-left:12px;max-width:66ch;word-break:keep-all}
 .box{background:var(--soft);border-radius:24px;padding:6px 20px;list-style:none;margin:0}
 .box li>a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;text-decoration:none;color:inherit}
-.box .go{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--blue)}
 .box li+li{border-top:1px solid var(--line)}
 .ic{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1;margin-top:2px}
 .ic b{display:block;font-size:17px;font-weight:800;margin-top:1px}
@@ -106,6 +105,15 @@ footer .wrap{display:flex;gap:20px;align-items:center;justify-content:space-betw
 .fq #sqr svg{width:100%;height:100%;display:block}
 .fq p{margin:0;font-size:13px;line-height:1.5}.fq p b{display:block;font-size:15px}
 </style>
+<style>
+.deep{margin-top:6px}
+.dp{display:block;text-decoration:none;background:#1B2A4A;color:#fff;border-radius:24px;padding:20px;margin-bottom:10px}
+.dp small{color:#9EC0FF;font-weight:700;font-size:12px}
+.dp b{display:block;font-size:20px;line-height:1.45;margin:4px 0;word-break:keep-all}
+.dp span{display:block;font-size:14px;color:#C9D3EA;word-break:keep-all}
+.deep .head{margin-top:4px}
+</style>
+<section class="wrap deep" id="deep" hidden aria-label="딥 테이블"><div class="head"><h2>딥 테이블</h2><span>한 주 한 테마, 다음 주에 같이 논의</span></div><div id="dlist"></div></section>
 <nav class="filters" aria-label="주제"><div class="wrap" id="chips"></div></nav>
 <main class="wrap"><div class="head"><h2 id="htitle">지난 호</h2><span id="hcount"></span></div><div class="grid" id="out"></div></main>
 <footer><div class="wrap"><div class="fq"><div id="sqr" role="img" aria-label="finuxlab.github.io 사이트 QR"></div><p><b>휴대폰으로 보기</b>카메라로 찍으면<br>이 사이트가 열립니다<br>finuxlab.github.io</p></div><div><b>FinUXLab.ai</b>가 매주 수요일 금융 AI·UX 뉴스를 자동으로 수집·요약하고 원문과 대조해 생성합니다.<br>재구성 그림은 실제 앱 화면이 아닙니다 · 원문 링크 옆 QR 버튼으로 휴대폰에서 바로 열 수 있습니다.</div></div></footer>
@@ -119,7 +127,7 @@ const PAL=[['#6E74E0','#fff'],['#DCEBFB','#1B2A4A'],['#DDF1EA','#1B2A4A'],['#2D3
 const pal=d=>PAL[(d.vol-1)%PAL.length];
 const TAGS=['전체','AI','UX','정책','보험','결제','헬스','해외','후속'];
 const DOW={'월':'MON','화':'TUE','수':'WED','목':'THU','금':'FRI','토':'SAT','일':'SUN'};
-let data=[],tag='전체',q='';
+let data=[],deep=[],tag='전체',q='';
 const no=d=>'No.'+String(d.vol).padStart(2,'0');
 const label=d=>{const [y,m,dd]=d.date.split('-');return `${y}.${m}.${dd} ${d.dow}`};
 const four=d=>d.four||d.nums.map((n,i)=>[n[1],n[0],(d.top[i]||[])[1]||'']);
@@ -131,12 +139,17 @@ function match(d){if(tag!=='전체'&&!d.tags.includes(tag))return false;const h=
 function snip(d){const w=words()[0];if(!w)return'';const t=d.text||'';const i=t.toLowerCase().indexOf(w);if(i<0)return'';const a=Math.max(0,i-28),s=t.slice(a,i+w.length+40);const j=s.toLowerCase().indexOf(w);return `<p class="snip">${a?'…':''}${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+w.length))}</mark>${esc(s.slice(j+w.length))}…</p>`}
 function cover(){const d=data[0];if(!d)return;
  {const [,mm,dd]=d.date.split('-');$('#cmeta').textContent=innerWidth<600?`${no(d)} · ${mm}.${dd} ${d.dow}`:`${no(d)} · ${label(d)} · 수집 ${d.period}`}$('#chero').textContent=hero(d);$('#ckey').textContent=d.key||'';
- $('#cfour').innerHTML=four(d).map((f,i)=>`<li><a href="${esc(d.file)}${f[3]?'#'+esc(f[3]):''}"><div class="ic" style="background:${ICS[i]}" aria-label="${i<3?'TOP '+(i+1):'추가'}">${i<3?`TOP<b>${i+1}</b>`:'<b>+</b>'}</div><div><div class="c">${esc(f[0])}</div><div class="n">${esc(f[1])}</div><div class="t">${esc(line(d,i,f))}</div><span class="go">기사 보기 ›</span></div></a></li>`).join('');
+ $('#cfour').innerHTML=four(d).map((f,i)=>`<li><a href="${esc(d.file)}${f[3]?'#'+esc(f[3]):''}"><div class="ic" style="background:${ICS[i]}" aria-label="${i<3?'TOP '+(i+1):'추가'}">${i<3?`TOP<b>${i+1}</b>`:'<b>+</b>'}</div><div><div class="c">${esc(f[0])}</div><div class="n">${esc(f[1])}</div><div class="t">${esc(line(d,i,f))}</div></div></a></li>`).join('');
  $('#copen').href=d.file}
 function split(x){const k=x.indexOf(' — ');return k<0?`<b>${esc(x)}</b>`:`<b>${esc(x.slice(0,k))}</b> — ${esc(x.slice(k+3))}`}
 function card(d){const dd=d.date.split('-')[2];return `<a class="iss" href="${esc(d.file)}"><div class="i-top"><div class="dt" style="background:${pal(d)[0]};color:${pal(d)[1]}"><small>VOL</small><b>${String(d.vol).padStart(2,'0')}</b></div><div><div class="i-meta">${esc(label(d))} · 수집 ${esc(d.period)}</div><h3 class="i-hero">${esc(hero(d))}</h3></div></div><ul class="i-sum">${four(d).map((f,i)=>`<li><span class="k">${i<3?'TOP '+(i+1):'+'}</span><span class="c">${esc(f[0])} · <b>${esc(f[1])}</b></span><span class="t">${split(line(d,i,f))}</span></li>`).join('')}</ul>${d.key?`<p class="i-key">${esc(d.key)}</p>`:''}${q?snip(d):''}</a>`}
 function chips(){$('#chips').innerHTML=TAGS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tag}">${t}</button>`).join('')}
+function deepRender(){
+ const L=deep.filter(match);$('#deep').hidden=!L.length;
+ $('#dlist').innerHTML=L.map(d=>`<a class="dp" href="${esc(d.file)}"><small>No.${String(d.vol).padStart(2,'0')} · ${esc(d.date.replace(/-/g,'.'))}</small><b>${esc(d.title)}</b><span>${esc(d.sum)}</span></a>`).join('');
+}
 function render(){
+ deepRender();
  const searching=!!q||tag!=='전체';
  $('#cover').hidden=searching;
  const list=searching?data.filter(match):data.slice(1);
@@ -151,9 +164,10 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur()}});
 $('#qx').addEventListener('click',()=>{$('#q').value='';q='';render();$('#q').focus()});
 $('#home').addEventListener('click',e=>{e.preventDefault();$('#q').value='';q='';tag='전체';chips();render();scrollTo({top:0})});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;chips();render()});
-addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="issues/"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();location.href=a.getAttribute('href')},true);
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="issues/"],a[href^="deep/"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();const h=a.getAttribute('href');try{sessionStorage.setItem('focus',h.split('#')[1]||'')}catch(_){}location.href=h},true);
 try{const g=qrcode(0,'M');g.addData('https://finuxlab.github.io');g.make();$('#sqr').innerHTML=g.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#sqr').parentNode.hidden=true}
 chips();
+fetch('deep.json').then(r=>r.json()).then(j=>{deep=j.map(d=>({top:[],tags:[],...d}));deepRender()}).catch(()=>{});
 fetch('issues.json').then(r=>r.json()).then(j=>{data=j.sort((a,b)=>b.id.localeCompare(a.id));
  const m=location.hash.match(/^#v(\d{8})$/);const hit=m&&data.find(d=>d.id===m[1]);if(hit){location.replace(hit.file);return}
  cover();render()}).catch(()=>{$('#out').innerHTML='<p class="empty">목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});

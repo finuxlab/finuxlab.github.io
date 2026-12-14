@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>딥 테이블 01 · 레모네이드 Agentic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--navy:#1B2A4A;--sub:#5B6678;--line:#E6EAF1;--soft:#F1F3F7;--blue:#2B6BF3;--bl:#E8F0FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:720px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;align-items:center;gap:10px;min-height:60px}
+nav a{text-decoration:none;color:var(--ink);background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav b{color:var(--navy);font-weight:800;font-size:14px}
+.hero{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;padding:30px 0}
+.hero small{color:#9EC0FF;font-weight:700}
+.hero h1{font-size:28px;line-height:1.38;margin:8px 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:#C9D3EA;font-size:15px}
+h2{font-size:20px;margin:38px 0 12px;color:var(--navy);line-height:1.45}
+.card{background:var(--soft);border-radius:22px;padding:18px;margin:0 0 12px}
+.card h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.card p{margin:0;font-size:15px}
+.no{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--bl);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.flow{display:grid;gap:6px;text-align:center}
+.flow div{background:#fff;border-radius:16px;padding:12px;font-weight:700;color:var(--navy)}
+.flow div span{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.flow div.os{background:var(--blue);color:#fff}.flow div.os span{color:#E3ECFF}
+.flow i{font-style:normal;color:var(--sub);font-size:13px}
+.shot{display:grid;gap:14px;background:var(--soft);border-radius:22px;padding:14px;margin-bottom:12px;align-items:start}
+.shot a{display:block;max-height:440px;overflow:hidden;border-radius:16px;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.shot h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.shot p{margin:0 0 6px;font-size:15px}
+@media(min-width:640px){.shot{grid-template-columns:230px minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#fff;border-radius:999px;padding:4px 12px;font-size:14px}
+ul.tl{list-style:none;margin:0;padding:4px 18px;background:var(--soft);border-radius:22px}
+ul.tl li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:12px 0;font-size:15px}
+ul.tl li+li{border-top:1px solid var(--line)}
+ul.tl b{color:var(--blue)}
+.mock{background:#fff;border-radius:18px;padding:14px;margin-top:12px;border:1px solid var(--line);font-size:14px}
+.mock .r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.mock .r span{color:var(--sub)}.mock .r b{text-align:right}
+.mock .btn{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:12px;padding:10px;font-weight:700;margin-top:10px}
+.q{counter-reset:q;list-style:none;padding:0;margin:0}
+.q li{counter-increment:q;background:var(--soft);border-radius:18px;padding:14px 16px;margin-bottom:8px;font-weight:700;color:var(--navy);font-size:15px}
+.q li::before{content:"Q" counter(q) " ";color:var(--blue)}
+.src{font-size:13px;color:var(--sub);padding-left:18px}.src a{color:var(--blue)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 40px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="../index.html">← 목록</a><b>딥 테이블 01 · 2026.12.15</b></div></nav>
+<header class="hero"><div class="w">
+<small>DEEP TABLE · 한 주 한 테마</small>
+<h1>보험 업무를<br>내 AI에게 맡긴다면?</h1>
+<p>레모네이드 Agentic · 개인 AI가 가입·변경·청구를 직접 처리하는 보험</p>
+</div></header>
+<main class="w">
+
+<h2>세 줄 요약</h2>
+<div class="card"><span class="no">무엇</span><p>레모네이드가 2026년 10월 <b>Lemonade Agentic</b>을 예고했습니다. 고객의 개인 AI가 웹 화면이나 입력 폼 없이 보험사 시스템에서 업무를 처리합니다.</p></div>
+<div class="card"><span class="no">어떻게</span><p>자체 시스템 <b>Lemonade OS</b>가 입구를 열어 줍니다. 11월 17일 투자자 행사에서 CEO는 시스템 전체가 <b>MCP</b>를 지원한다고 밝혔습니다.</p></div>
+<div class="card"><span class="no">언제</span><p><b>아직 정식 출시 전</b>입니다. 출시일은 ‘곧’으로만 안내했고 베타 대기 신청을 받고 있습니다.</p></div>
+
+<h2>우리가 이해한 내용, 맞나요?</h2>
+<div class="card"><h3>✓ 큰 방향은 맞습니다</h3><p>고객이 쓰는 AI가 요청하고, 레모네이드 시스템이 MCP 등으로 받아 처리하는 구조입니다.</p></div>
+<div class="card"><h3>살짝 바로잡을 점</h3><p>화면 속 <b>Jarvis</b>는 고객의 개인 AI를 보여 주는 예시 이름입니다. 뮤즈(Meta) 같은 AI가 그 자리에 들어간다고 보면 됩니다. MCP는 발표 페이지가 아니라 투자자 행사 발언에서 확인했습니다.</p></div>
+<div class="card"><h3>MCP란?</h3><p>AI가 회사 시스템의 기능을 찾아 쓰도록 연결하는 표준 규격입니다. ‘AI용 공통 콘센트’로 설명하면 쉽습니다.</p></div>
+
+<h2>구조 한 장</h2>
+<div class="card flow">
+<div>고객<span>“아이들도 운전자에 넣어 줘”</span></div><i>↓ 말로 요청</i>
+<div>고객의 개인 AI<span>Jarvis(예시) · Muse 등</span></div><i>↓ MCP 등으로 연결</i>
+<div class="os">Lemonade OS<span>가격 · 인수심사 · 계약관리 · 서비스 · 청구</span></div><i>↓ 처리 후 결과 회신</i>
+<div>계약 변경 완료<span>추가 운전자 · 바뀐 보험료 · 적용일</span></div>
+</div>
+<div class="card"><p>레모네이드 OS 그림에는 <b>개인 AI, 직원, 자사 앱</b>이 같은 시스템에 연결됩니다. 입구는 셋, 업무 처리는 하나입니다.</p></div>
+
+<h2>화면으로 보기</h2>
+<div class="shot"><a href="20261215-1.jpg"><img src="20261215-1.jpg" alt="Lemonade Agentic 첫 화면 캡처" loading="lazy"></a><div><span class="no">① 첫 화면</span><h3>선언 한 문장</h3><p>세계 최초의 완전 에이전트형 보험을 만든다고 내겁니다.</p><p><b>UX 읽기</b> · 평소의 밝은 브랜드 대신 검은 바탕과 입자 그래픽으로 ‘새 시대’ 느낌을 냅니다.</p></div></div>
+<div class="shot"><a href="20261215-2.jpg"><img src="20261215-2.jpg" alt="Lemonade OS 연결 구조 캡처" loading="lazy"></a><div><span class="no">② 구조</span><h3>Lemonade OS가 허브</h3><p>주소 변경, 가입, 갱신, 보장 변경, 청구 같은 업무가 가지처럼 뻗습니다.</p><p><b>UX 읽기</b> · 메뉴 구조(IA)가 아니라 <b>‘할 수 있는 일’ 목록</b>으로 서비스를 보여 줍니다.</p></div></div>
+<div class="shot"><a href="20261215-3.jpg"><img src="20261215-3.jpg" alt="Jarvis 대화 예시 캡처" loading="lazy"></a><div><span class="no">③ 대화 예시</span><h3>운전자 추가가 대화 두 번에</h3><p>AI가 먼저 제안하고, 고객이 승인하면 처리한 뒤 결과 카드를 보여 줍니다.</p><p><b>논의 포인트</b> · 월 보험료가 $142 → $198로 오르는데, 예시에서는 <b>승인한 다음에야</b> 금액이 보입니다. 우리라면 승인 전에 보여 줘야 합니다.</p></div></div>
+<div class="shot"><a href="20261215-4.jpg"><img src="20261215-4.jpg" alt="베타 대기 신청 화면 캡처" loading="lazy"></a><div><span class="no">④ 베타 신청</span><h3>이름·이메일·거주 주만</h3><p>출시 전에 관심 고객을 먼저 모읍니다.</p><p><b>UX 읽기</b> · 입력 항목을 최소로 줄였습니다. 다만 회색 안내 글씨는 잘 안 읽힙니다.</p></div></div>
+<p style="font-size:12px;color:var(--sub)">실제 화면 캡처(lemonade.com/agentic, 사용자 제공) · 이미지를 누르면 전체가 보입니다.</p>
+
+<h2>AI가 할 수 있다고 예고한 16가지</h2>
+<div class="card"><h3>가입 4</h3><div class="chips"><span>견적</span><span>가입</span><span>묶음 가입</span><span>가입증명서</span></div></div>
+<div class="card"><h3>계약 변경 9</h3><div class="chips"><span>보장 변경</span><span>자기부담금 변경</span><span>운전자·펫 추가</span><span>집·차 추가</span><span>귀중품 추가</span><span>주소 변경</span><span>결제정보 변경</span><span>갱신</span><span>해지</span></div></div>
+<div class="card"><h3>청구 3</h3><div class="chips"><span>청구 접수</span><span>사진 올리기</span><span>진행 조회</span></div></div>
+
+<h2>업계는 지금: 열까, 막을까</h2>
+<ul class="tl">
+<li><b>09.08</b><span>Meta, 개인 AI ‘Muse’ 출시</span></li>
+<li><b>09.23</b><span>비교 플랫폼 <b>Insurify</b>가 Muse 차단. 견적에서 보장 조건이 빠질 수 있다는 이유</span></li>
+<li><b>09.30</b><span>주택보험 <b>Kin</b>은 Muse 견적 조회 허용</span></li>
+<li><b>10.15</b><span><b>Lemonade Agentic</b> 예고</span></li>
+<li><b>10.28</b><span>Insurify, 조건을 걸고 개인 AI에 개방(AI 신원 밝히기, 고객 동의, 보장 조건 유지)</span></li>
+<li><b>11.10</b><span>비교 플랫폼 <b>The Zebra</b>, MCP로 가격 산출 기능 개방</span></li>
+<li><b>11.17</b><span>Lemonade 투자자 행사, “MCP 지원” 발언</span></li>
+</ul>
+<div class="card" style="margin-top:12px"><h3>생각해 볼 장면</h3><p>레모네이드 CEO는 한 고객의 AI가 거절된 펫보험 청구에 밤사이 이의를 제기했고, <b>레모네이드 AI가 다시 거절</b>한 사례를 소개했습니다. AI끼리 다툴 때 사람에게 넘기는 기준이 필요합니다.</p></div>
+
+<h2>국내는?</h2>
+<div class="card"><h3>금융위 · 12.01</h3><p>내년 1월부터 AI 에이전트를 단계적으로 실증합니다. 처음은 본인 계좌 이체·결제일 변경이고, 실행 전 고객 승인이 필수입니다. 여행자·자동차보험 추천·가입은 뒤 단계입니다.</p></div>
+<div class="card"><h3>금융결제원 · 12.03</h3><p>17개 금융사와 AI 에이전트 결제 규격(신원·위임 권한 확인)을 검증합니다.</p></div>
+<div class="card"><h3>보험연구원 · 10.25</h3><p>대리 권한을 확인하고 공식 견적·해지·청구를 제공하는 <b>에이전트 전용 경로</b>가 필요하다고 제언했습니다.</p></div>
+
+<h2>우리 화면에 적용한다면 (제안)</h2>
+<div class="card"><span class="no">1</span><h3>‘내 AI 연결 관리’ 화면</h3><p>AI별로 무엇까지 맡길지 고객이 정합니다.</p><div class="mock"><div class="r"><span>계약·보장 조회</span><b>허용</b></div><div class="r"><span>보험금 청구</span><b>확인 후 허용</b></div><div class="r"><span>계약 변경</span><b>확인 후 허용</b></div><div class="r"><span>해지·수령계좌 변경</span><b>AI 불가, 본인만</b></div><span class="btn">연결 끊기</span></div></div>
+<div class="card"><span class="no">2</span><h3>실행 전 확인 카드</h3><p>바뀌는 금액을 먼저, 승인은 본인이.</p><div class="mock"><div class="r"><span>추가 운전자</span><b>자녀 2명</b></div><div class="r"><span>월 보험료(예시)</span><b>142,000원 → 198,000원</b></div><div class="r"><span>적용일</span><b>오늘</b></div><span class="btn">본인 인증하고 변경</span></div></div>
+<div class="card"><span class="no">3</span><h3>‘AI가 한 일’ 내역</h3><p>언제, 어떤 AI가, 무엇을 바꿨는지 한 줄씩 남기고 되돌리기·상담 연결을 함께 둡니다.</p></div>
+
+<h2>다음 주에 같이 논의할 것</h2>
+<ol class="q">
+<li>고객의 외부 AI를 받아들일까, 자사 앱 안의 AI에 집중할까?</li>
+<li>처음 열 업무는? 조회·증명서 → 청구 → 변경 순이 안전할까?</li>
+<li>AI의 가입 대행은 ‘모집’인가? 설명의무는 어느 화면에서 지키나?</li>
+<li>AI가 가격만 비교할 때, 보장 차이를 어떻게 함께 전달할까?</li>
+<li>고객이 앱에 안 오면, 삼성생명·모니모의 접점은 무엇이 남나?</li>
+</ol>
+
+<h2>출처</h2>
+<ul class="src">
+<li><a href="https://www.lemonade.com/agentic" target="_blank" rel="noopener">Lemonade Agentic 공식 페이지</a></li>
+<li><a href="https://stockanalysis.com/stocks/lmnd/transcripts/678984-investor-day-2026/" target="_blank" rel="noopener">Lemonade Investor Day 2026 녹취록 (11.17)</a></li>
+<li><a href="https://www.insurtech.com.br/seguros/lemonade-agentic/" target="_blank" rel="noopener">insurtech.com.br · 발표일 보도 (10.15)</a></li>
+<li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/insurers-let-ai-agents-shop-for-coverage-on-their-own-terms/" target="_blank" rel="noopener">PYMNTS · 보험사의 AI 에이전트 개방 (12.03)</a></li>
+<li><a href="https://www.claimsjournal.com/news/national/2026/09/24/340345.htm" target="_blank" rel="noopener">Claims Journal · Insurify의 Muse 차단 (09.24)</a></li>
+<li><a href="https://andreslehtmets.com/blog/meta-muse-ai-agent-insurance-shopping-kin-insurify/" target="_blank" rel="noopener">Andres Lehtmets · Kin 허용과 Insurify 차단</a></li>
+<li><a href="https://www.insnews.co.kr/news/articleView.html?idxno=93471" target="_blank" rel="noopener">한국보험신문 · 보험연구원 보고서 (10.25)</a></li>
+<li><a href="https://supple.kr/news/cmx4cxc85tvojkwp8c5sbxe1t" target="_blank" rel="noopener">이투데이(서플) · 금융위 AI 에이전트 실증 (12.01)</a></li>
+<li><a href="https://zdnet.co.kr/view/?no=20261203083136" target="_blank" rel="noopener">지디넷코리아 · K-에이전트 결제 (12.03)</a></li>
+</ul>
+<footer><b>FinUXLab.ai</b>가 정리한 사내 논의용 자료입니다. 적용안과 ‘UX 읽기’는 제안이며, 예고 단계 서비스라 실제 출시 내용은 달라질 수 있습니다.</footer>
+</main>
+</body>
+</html>

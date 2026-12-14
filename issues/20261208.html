@@ -76,4 +76,12 @@ fetch('../issues.json').then(r=>r.json()).then(L=>{L.sort((a,b)=>b.id.localeComp
 const set=(el,x)=>{if(!x)return;el.href='../'+x.file;el.setAttribute('aria-disabled','false')};
 set(document.getElementById('sprev'),L[i+1]);set(document.getElementById('snext'),L[i-1])}).catch(()=>{});
 }
+</script><style id="site-focus">.card.hit{outline:3px solid #2B6BF3!important;outline-offset:3px;box-shadow:0 0 0 10px rgba(43,107,243,.14)!important;animation:hit 1s ease 2}@keyframes hit{50%{box-shadow:0 0 0 18px rgba(43,107,243,.04)}}@media(prefers-reduced-motion:reduce){.card.hit{animation:none}}</style>
+<script id="site-focus-js">
+{
+let id=location.hash.slice(1);try{if(!id)id=sessionStorage.getItem('focus')||'';sessionStorage.removeItem('focus')}catch(_){}
+const el=id&&document.getElementById(id);
+if(el){el.tabIndex=-1;el.classList.add('hit');const go=()=>{el.focus({preventScroll:true});el.scrollIntoView({block:'start'})};go();addEventListener('load',()=>setTimeout(go,60));
+setTimeout(()=>addEventListener('pointerdown',()=>el.classList.remove('hit'),{once:true}),600)}
+}
 </script></body></html>
