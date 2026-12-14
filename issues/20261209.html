@@ -29,6 +29,13 @@ body{background:#F6F8FB!important}
 .hero .hh{color:var(--h-fg)!important;font-weight:800!important}
 .hero .hh em{color:var(--h-em)!important}
 .hero .hf{color:var(--h-sub)!important;border-top:1px solid var(--h-line)!important}
+.card.top{display:grid!important;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-items:start}
+.card.top,.gal .card{scroll-margin-top:72px}
+.card.top .thd{grid-column:1/-1;margin-bottom:12px}.card.top .thd .ttl{font-size:19px;margin-top:8px}
+@media(max-width:800px){.card.top{grid-template-columns:minmax(0,1fr)!important}.card.top .img{margin-bottom:14px}}
+.cut .cutgo{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:#2B6BF3}
+.cut .cutlink{position:absolute;inset:0;border-radius:14px;z-index:1}
+.cut:hover{outline:2px solid #2B6BF3}
 #scred{max-width:760px;margin:14px auto 30px;padding:0 14px;font:12px/1.6 "Noto Sans KR",sans-serif;color:#5B6678;text-align:center}
 #scred b{color:#1B2A4A}
 #qrm{position:fixed;inset:0;background:rgba(15,21,34,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
@@ -120,7 +127,9 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
 <!-- TOP 3 -->
 <div class="sec"><h2>TOP 3 <span class="n">화면 포함</span></h2>
 
-<div class="card top">
+<div class="card top" id="top1"><div class="thd"><span class="tag t-kr">국내</span><span class="tag t-cat">보험 · 영업 AI</span>
+  <div class="ttl">한화생명, 설계사용 ‘FP AI 비서’ 도입</div>
+  <div class="date">2026.12.08</div></div>
  <div class="img">
  <svg viewBox="0 0 250 300" width="250" height="300">
   <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
@@ -146,15 +155,15 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: 뉴스핌·아시아경제(12.08) 보도 · 실제 화면 아님</div>
  </div>
  <div class="txt">
-  <span class="tag t-kr">국내</span><span class="tag t-cat">보험 · 영업 AI</span>
-  <div class="ttl">한화생명, 설계사용 ‘FP AI 비서’ 도입</div>
-  <div class="date">2026.12.08</div>
+  
   <div class="row"><span class="k">변화</span>고객 계약 내용과 약관을 바탕으로 보장 범위·예상 지급액·적용 특약을 정리하고 답변 근거를 제시합니다. 과거 판매 상품 보장 문의, 신계약 가입 나이·한도·심사 기준, 외국인 고객을 포함한 청구·계약 변경 절차도 안내하고 업무 화면으로 연결합니다. 오랫동안 연락하지 않았거나 추가 관리가 필요한 고객을 찾고 메시지 초안도 만들며, 발송 전에는 설계사가 검토·수정합니다. 야간·주말에도 쓸 수 있습니다.</div>
   <div class="ux"><b>UX 시사점</b> 답변마다 ‘약관 근거’를 붙이는 구조는 고객용 보장 조회 챗봇에도 그대로 쓸 수 있습니다. 답변 끝에 ‘업무 화면으로 바로 가기’를 두면 조회와 처리가 한 흐름이 됩니다.</div><a class="lk" href="https://www.newspim.com/news/view/20261208000524">newspim.com/news/view/20261208000524</a><a class="lk" href="https://view.asiae.co.kr/article/2026120810110132842">view.asiae.co.kr/article/2026120810110132842</a>
  </div>
 </div>
 
-<div class="card top">
+<div class="card top" id="top2"><div class="thd"><span class="tag t-gl">해외 · 영국</span><span class="tag t-cat">에이전트 결제</span>
+  <div class="ttl">helloBill × GoCardless, 대화로 공과금 내는 AI 비서</div>
+  <div class="date">2026.12.08</div></div>
  <div class="img">
  <svg viewBox="0 0 250 300" width="250" height="300">
   <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
@@ -180,15 +189,15 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: FF News(12.08) 보도 · 실제 화면 아님</div>
  </div>
  <div class="txt">
-  <span class="tag t-gl">해외 · 영국</span><span class="tag t-cat">에이전트 결제</span>
-  <div class="ttl">helloBill × GoCardless, 대화로 공과금 내는 AI 비서</div>
-  <div class="date">2026.12.08</div>
+  
   <div class="row"><span class="k">변화</span>영국 helloBill의 AI 비서 ‘Bill’에게 요금을 내 달라고 하면 대화창 안에 오픈뱅킹(Pay by Bank) 결제 단계가 뜨고, 고객이 자기 은행에서 직접 승인해야 돈이 나갑니다. GoCardless 에이전트 결제 기능을 연동한 첫 기업이며, 가정용 에너지 요금부터 시작해 통신 등으로 넓힐 예정입니다.</div>
   <div class="ux"><b>UX 시사점</b> AI가 결제를 ‘준비’하고 마지막 승인은 고객이 익숙한 은행 화면에서 하는 구조입니다. 보험료 납입·자동이체 변경도 ‘대화로 요청 → 확인 화면 → 본인 승인’ 3단계로 설계해 볼 수 있습니다.</div><a class="lk" href="https://ffnews.com/news/until-8th-december-8-00am-gmt-gocardless-integrates-fca-tested-agentic-9ab0e716">ffnews.com/news/until-8th-december-8-00am-gmt-gocardless-integrates-fca-tested-agentic-9ab0e716</a>
  </div>
 </div>
 
-<div class="card top">
+<div class="card top" id="top3"><div class="thd"><span class="tag t-kr">국내</span><span class="tag t-cat">[후속] 시장 분석</span>
+  <div class="ttl">‘앱을 열지 않는 금융’…AI발 머니무브 우려</div>
+  <div class="date">2026.12.08 · 12.07호 후속</div></div>
  <div class="img">
  <svg viewBox="0 0 250 300" width="250" height="300">
   <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
@@ -211,9 +220,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: 지디넷코리아(12.08) 기사 속 추정치 · 실제 화면 아님</div>
  </div>
  <div class="txt">
-  <span class="tag t-kr">국내</span><span class="tag t-cat">[후속] 시장 분석</span>
-  <div class="ttl">‘앱을 열지 않는 금융’…AI발 머니무브 우려</div>
-  <div class="date">2026.12.08 · 12.07호 후속</div>
+  
   <div class="row"><span class="k">새로 바뀐 점</span>에이전트 결제 제도화 논의에 이어, 은행·카드사가 받을 영향을 수치로 추정한 기사가 나왔습니다. 5대 은행 저원가성 예금 약 687조원 중 10%만 빠져도 68조7000억원이 유출되고 연 추가 이자비용은 1조7175억~2조610억원으로 추정됐습니다. 은행권 관계자는 자체 AI를 ‘전담 AI PB’로 키워 고관여 종합자산관리에 집중하겠다고 밝혔습니다.</div>
   <div class="ux"><b>UX 시사점</b> 외부 에이전트가 ‘가장 좋은 상품’을 골라 옮기는 시대에는 자사 앱의 이유가 필요합니다. 단순 이체보다 상담·설계처럼 맥락이 필요한 화면에 AI를 집중하는 전략이 유효합니다.</div><a class="lk" href="https://zdnet.co.kr/view/?no=20261208081807">zdnet.co.kr/view/?no=20261208081807</a>
  </div>
@@ -223,7 +230,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
 <!-- GALLERY -->
 <div class="sec"><h2>한눈에 보는 그림</h2>
 <div class="gal">
- <div class="card">
+ <div class="card" id="fig1">
  <svg viewBox="0 0 300 170" width="100%">
   <rect width="300" height="170" rx="12" fill="#F4F6FA"/>
   <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 수치 카드</text>
@@ -239,7 +246,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: FF News(12.08)</div><a class="lk" href="https://ffnews.com/news/until-8th-december-8-00am-gmt-gocardless-integrates-fca-tested-agentic-9ab0e716">ffnews.com/news/until-8th-december-8-00am-gmt-gocardless-integrates-fca-tested-agentic-9ab0e716</a>
  </div>
 
- <div class="card">
+ <div class="card" id="fig2">
  <svg viewBox="0 0 300 170" width="100%">
   <rect width="300" height="170" rx="12" fill="#F4F6FA"/>
   <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 수치 카드</text>
@@ -287,6 +294,15 @@ document.getElementById('qrx').addEventListener('click',()=>m.classList.remove('
 m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
 document.getElementById('qrc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('qru').textContent);e.target.textContent='복사됨'}catch(_){e.target.textContent='길게 눌러 복사'}setTimeout(()=>e.target.textContent='링크 복사',1500)});
+}
+</script><script id="site-cut">
+{
+const C='①②③④⑤⑥⑦⑧⑨';
+document.querySelectorAll('.cut').forEach(c=>{const b=(c.querySelector('.no')||{}).textContent||'';let id='';
+ const t=b.match(/TOP\s*(\d)/);if(t)id='top'+t[1];else{const i=[...b].findIndex(ch=>C.includes(ch));if(i>=0)id='fig'+(C.indexOf(b[i])+1)}
+ const box=id&&document.getElementById(id);const a=box&&box.querySelector('a[href^="http"]');if(!a)return;
+ const l=document.createElement('a');l.className='cutlink';l.href=a.href;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label','원문 기사 열기');c.appendChild(l);
+ const g=document.createElement('span');g.className='cutgo';g.textContent='원문 기사 ›';const tx=c.querySelector('.t');if(tx)tx.after(g)});
 }
 </script><script>
 {

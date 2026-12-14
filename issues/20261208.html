@@ -28,6 +28,13 @@ body{background:#F6F8FB!important}
 .hero .hh{color:var(--h-fg)!important;font-weight:800!important}
 .hero .hh em{color:var(--h-em)!important}
 .hero .hf{color:var(--h-sub)!important;border-top:1px solid var(--h-line)!important}
+.card.top{display:grid!important;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-items:start}
+.card.top,.gal .card{scroll-margin-top:72px}
+.card.top .thd{grid-column:1/-1;margin-bottom:12px}.card.top .thd .ttl{font-size:19px;margin-top:8px}
+@media(max-width:800px){.card.top{grid-template-columns:minmax(0,1fr)!important}.card.top .img{margin-bottom:14px}}
+.cut .cutgo{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:#2B6BF3}
+.cut .cutlink{position:absolute;inset:0;border-radius:14px;z-index:1}
+.cut:hover{outline:2px solid #2B6BF3}
 #scred{max-width:760px;margin:14px auto 30px;padding:0 14px;font:12px/1.6 "Noto Sans KR",sans-serif;color:#5B6678;text-align:center}
 #scred b{color:#1B2A4A}
 #qrm{position:fixed;inset:0;background:rgba(15,21,34,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
@@ -51,6 +58,15 @@ document.getElementById('qrx').addEventListener('click',()=>m.classList.remove('
 m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
 document.getElementById('qrc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('qru').textContent);e.target.textContent='복사됨'}catch(_){e.target.textContent='길게 눌러 복사'}setTimeout(()=>e.target.textContent='링크 복사',1500)});
+}
+</script><script id="site-cut">
+{
+const C='①②③④⑤⑥⑦⑧⑨';
+document.querySelectorAll('.cut').forEach(c=>{const b=(c.querySelector('.no')||{}).textContent||'';let id='';
+ const t=b.match(/TOP\s*(\d)/);if(t)id='top'+t[1];else{const i=[...b].findIndex(ch=>C.includes(ch));if(i>=0)id='fig'+(C.indexOf(b[i])+1)}
+ const box=id&&document.getElementById(id);const a=box&&box.querySelector('a[href^="http"]');if(!a)return;
+ const l=document.createElement('a');l.className='cutlink';l.href=a.href;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label','원문 기사 열기');c.appendChild(l);
+ const g=document.createElement('span');g.className='cutgo';g.textContent='원문 기사 ›';const tx=c.querySelector('.t');if(tx)tx.after(g)});
 }
 </script><script>
 {

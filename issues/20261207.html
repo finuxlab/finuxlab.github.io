@@ -29,6 +29,13 @@ body{background:#F6F8FB!important}
 .hero .hh{color:var(--h-fg)!important;font-weight:800!important}
 .hero .hh em{color:var(--h-em)!important}
 .hero .hf{color:var(--h-sub)!important;border-top:1px solid var(--h-line)!important}
+.card.top{display:grid!important;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-items:start}
+.card.top,.gal .card{scroll-margin-top:72px}
+.card.top .thd{grid-column:1/-1;margin-bottom:12px}.card.top .thd .ttl{font-size:19px;margin-top:8px}
+@media(max-width:800px){.card.top{grid-template-columns:minmax(0,1fr)!important}.card.top .img{margin-bottom:14px}}
+.cut .cutgo{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:#2B6BF3}
+.cut .cutlink{position:absolute;inset:0;border-radius:14px;z-index:1}
+.cut:hover{outline:2px solid #2B6BF3}
 #scred{max-width:760px;margin:14px auto 30px;padding:0 14px;font:12px/1.6 "Noto Sans KR",sans-serif;color:#5B6678;text-align:center}
 #scred b{color:#1B2A4A}
 #qrm{position:fixed;inset:0;background:rgba(15,21,34,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
@@ -120,7 +127,9 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
 <!-- TOP 3 -->
 <div class="sec"><h2>TOP 3 <span class="n">화면 포함</span></h2>
 
-<div class="card top">
+<div class="card top" id="top1"><div class="thd"><span class="tag t-kr">국내</span><span class="tag t-cat">보험 · AI 청구</span>
+  <div class="ttl">카카오페이손해보험, AI 자동심사 ‘바로보상’</div>
+  <div class="date">2026.12.06 보도</div></div>
  <div class="img">
  <svg viewBox="0 0 250 300" width="250" height="300">
   <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
@@ -147,15 +156,15 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: 뉴스웨이(12.06) 보도 · 실제 화면 아님</div>
  </div>
  <div class="txt">
-  <span class="tag t-kr">국내</span><span class="tag t-cat">보험 · AI 청구</span>
-  <div class="ttl">카카오페이손해보험, AI 자동심사 ‘바로보상’</div>
-  <div class="date">2026.12.06 보도</div>
+  
   <div class="row"><span class="k">변화</span>영유아·초중학생보험의 독감 보험금 청구에 AI 자동 심사를 적용했습니다. 최소 12단계였던 청구 절차가 2단계로 줄었고, 고객이 최종 확인하면 평균 4.41초 만에 지급됩니다.</div>
   <div class="ux"><b>UX 시사점</b> 정형화된 소액 청구는 ‘서류 올리기 → 확인’ 2스텝이 기준이 됩니다. 심사 대기 화면 대신 지급 완료까지 한 흐름으로 끝나도록 설계할 수 있습니다.</div><a class="lk" href="https://newsway.co.kr/news/view?ud=2026120410362115001">newsway.co.kr/news/view?ud=2026120410362115001</a>
  </div>
 </div>
 
-<div class="card top">
+<div class="card top" id="top2"><div class="thd"><span class="tag t-kr">국내</span><span class="tag t-cat">결제</span>
+  <div class="ttl">토스뱅크, 체크카드 애플페이 시작</div>
+  <div class="date">2026.12.03</div></div>
  <div class="img">
  <svg viewBox="0 0 250 300" width="250" height="300">
   <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
@@ -181,15 +190,15 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: 아시아경제·아시아타임즈(12.03) 보도 · 실제 화면 아님</div>
  </div>
  <div class="txt">
-  <span class="tag t-kr">국내</span><span class="tag t-cat">결제</span>
-  <div class="ttl">토스뱅크, 체크카드 애플페이 시작</div>
-  <div class="date">2026.12.03</div>
+  
   <div class="row"><span class="k">변화</span>3일부터 토스뱅크 체크카드를 아이폰·애플워치에 등록해 결제할 수 있습니다. 등록은 토스뱅크 앱이나 애플 지갑 앱에서 합니다. 국내 애플페이 연동사는 현대카드, 카카오뱅크(11.16)에 이어 세 곳이 됐습니다.</div>
   <div class="ux"><b>UX 시사점</b> 등록 진입점을 자사 앱과 OS 지갑 양쪽에 둔 구조입니다. ‘해외 수수료 면제’처럼 결제 직후 얻는 혜택을 등록 화면에서 먼저 보여주는 것이 포인트입니다.</div><a class="lk" href="https://view.asiae.co.kr/article/2026120314384319277">view.asiae.co.kr/article/2026120314384319277</a><a class="lk" href="https://www.asiatime.co.kr/article/20261203500406">www.asiatime.co.kr/article/20261203500406</a>
  </div>
 </div>
 
-<div class="card top">
+<div class="card top" id="top3"><div class="thd"><span class="tag t-gl">해외 · 영국</span><span class="tag t-cat">앱 리뉴얼</span>
+  <div class="ttl">Allica Bank, 앱·온라인뱅킹 전면 개편 ‘Allica 2.0’</div>
+  <div class="date">2026.12.03</div></div>
  <div class="img">
  <svg viewBox="0 0 250 300" width="250" height="300">
   <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
@@ -210,9 +219,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: Bridging Today·FF News(12.03) 보도 · 실제 화면 아님</div>
  </div>
  <div class="txt">
-  <span class="tag t-gl">해외 · 영국</span><span class="tag t-cat">앱 리뉴얼</span>
-  <div class="ttl">Allica Bank, 앱·온라인뱅킹 전면 개편 ‘Allica 2.0’</div>
-  <div class="date">2026.12.03</div>
+  
   <div class="row"><span class="k">변화</span>2023년 이후 첫 전면 개편입니다. 잔액, 입출금, 예정 결제, 캐시백, 저축 이자, 카드를 대시보드 한 화면에 모았습니다. 주요 화면 로딩은 4배 빨라졌고 결제 승인도 단순해졌습니다. 자체 AI 설계·개발 도구(Alchemy)로 화면 전체를 만들어 개발 속도를 4배로 높였습니다.</div>
   <div class="ux"><b>UX 시사점</b> 흩어진 정보를 첫 화면 카드로 모으는 방식은 보험의 계약, 납입 예정, 청구 진행 상태에도 그대로 적용할 수 있습니다.</div><a class="lk" href="https://www.bridgingtoday.co.uk/news/allica-bank-relaunches-app-and-online-banking-for-businesses">www.bridgingtoday.co.uk/news/allica-bank-relaunches-app-and-online-banking-for-businesses</a><a class="lk" href="https://ffnews.com/news/allica-bank-unveils-allica-20-ai-native-engineering-harness-accelerates-tech-development-fourfold">ffnews.com/news/allica-bank-unveils-allica-20-ai-native-engineering-harness-accelerates-tech-development-fourfold</a>
  </div>
@@ -222,7 +229,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
 <!-- GALLERY -->
 <div class="sec"><h2>한눈에 보는 그림</h2>
 <div class="gal">
- <div class="card">
+ <div class="card" id="fig1">
  <svg viewBox="0 0 300 170" width="100%">
   <rect width="300" height="170" rx="12" fill="#F4F6FA"/>
   <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
@@ -243,7 +250,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: 파이낸셜뉴스·비즈니스워치(12.01)</div><a class="lk" href="https://www.fnnews.com/news/202612011412162879">fnnews.com/news/202612011412162879</a>
  </div>
 
- <div class="card">
+ <div class="card" id="fig2">
  <svg viewBox="0 0 300 170" width="100%">
   <rect width="300" height="170" rx="12" fill="#F4F6FA"/>
   <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
@@ -262,7 +269,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: Behind Fintech(12.02)</div><a class="lk" href="https://behindfintech.substack.com/p/behind-fintech-daily-02-december">behindfintech.substack.com/p/behind-fintech-daily-02-december</a>
  </div>
 
- <div class="card">
+ <div class="card" id="fig3">
  <svg viewBox="0 0 300 150" width="100%">
   <rect width="300" height="150" rx="12" fill="#F4F6FA"/>
   <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
@@ -279,7 +286,7 @@ svg text{font-family:'Noto Sans CJK KR',sans-serif}
  <div class="cap">[재구성] 근거: 비즈니스워치(12.01)</div><a class="lk" href="https://news.bizwatch.co.kr/article/finance/2026/12/01/0019">news.bizwatch.co.kr/article/finance/2026/12/01/0019</a>
  </div>
 
- <div class="card">
+ <div class="card" id="fig4">
  <svg viewBox="0 0 300 150" width="100%">
   <rect width="300" height="150" rx="12" fill="#F4F6FA"/>
   <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 수치 카드</text>
@@ -325,6 +332,15 @@ document.getElementById('qrx').addEventListener('click',()=>m.classList.remove('
 m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
 document.getElementById('qrc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('qru').textContent);e.target.textContent='복사됨'}catch(_){e.target.textContent='길게 눌러 복사'}setTimeout(()=>e.target.textContent='링크 복사',1500)});
+}
+</script><script id="site-cut">
+{
+const C='①②③④⑤⑥⑦⑧⑨';
+document.querySelectorAll('.cut').forEach(c=>{const b=(c.querySelector('.no')||{}).textContent||'';let id='';
+ const t=b.match(/TOP\s*(\d)/);if(t)id='top'+t[1];else{const i=[...b].findIndex(ch=>C.includes(ch));if(i>=0)id='fig'+(C.indexOf(b[i])+1)}
+ const box=id&&document.getElementById(id);const a=box&&box.querySelector('a[href^="http"]');if(!a)return;
+ const l=document.createElement('a');l.className='cutlink';l.href=a.href;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label','원문 기사 열기');c.appendChild(l);
+ const g=document.createElement('span');g.className='cutgo';g.textContent='원문 기사 ›';const tx=c.querySelector('.t');if(tx)tx.after(g)});
 }
 </script><script>
 {
