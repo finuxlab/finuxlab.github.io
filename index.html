@@ -56,14 +56,18 @@ button,input{font:inherit;color:inherit}a{color:inherit}
 .box .t{font-size:17px;font-weight:800;line-height:1.45;color:var(--navy);word-break:keep-all}
 .c-btn{display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:16px;min-height:54px;font-weight:700;text-decoration:none;margin-top:14px}
 .cols{display:block}
-@media(min-width:820px){.box{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding:6px 24px}.box li+li{border-top:0}.box li:nth-child(n+3){border-top:1px solid var(--line)}.c-btn{max-width:420px}}
+@media(min-width:900px){.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'h b' 'k b' 'a b';grid-template-rows:auto auto 1fr;column-gap:36px;align-items:start}
+.c-hero{grid-area:h;font-size:clamp(34px,3.6vw,46px);margin-top:18px}.c-key{grid-area:k}.c-btn{grid-area:a;max-width:360px;margin-top:6px}
+.box{grid-area:b;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:var(--soft);margin-top:18px}
+.box li{background:var(--bg);border-radius:18px;padding:18px;grid-template-columns:1fr;gap:6px}.box li+li{border-top:0}
+.box .n{font-size:30px}.box .t{font-size:17px}}
 </style>
 <section class="cover" id="cover" aria-label="최신 호"><div class="wrap">
  <div class="mast"><b>FIN·UX REVIEW</b><span id="cmeta"></span></div>
  <div class="sec-h"><h2>이번 주 소식<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg></h2><span class="pill">FinUXLab.ai 자동 생성</span></div>
  <div class="cols">
-  <div><h1 class="c-hero" id="chero">불러오는 중…</h1><p class="c-key" id="ckey"></p></div>
-  <div><ul class="box" id="cfour"></ul><a class="c-btn" id="copen" href="#">이번 호 전체 읽기</a></div>
+  <h1 class="c-hero" id="chero">불러오는 중…</h1><p class="c-key" id="ckey"></p>
+  <ul class="box" id="cfour"></ul><a class="c-btn" id="copen" href="#">이번 호 전체 읽기</a>
  </div>
 </div></section>
 
@@ -124,7 +128,7 @@ const words=()=>q.toLowerCase().split(/\s+/).filter(Boolean);
 function match(d){if(tag!=='전체'&&!d.tags.includes(tag))return false;const h=hay(d);return words().every(w=>h.includes(w))}
 function snip(d){const w=words()[0];if(!w)return'';const t=d.text||'';const i=t.toLowerCase().indexOf(w);if(i<0)return'';const a=Math.max(0,i-28),s=t.slice(a,i+w.length+40);const j=s.toLowerCase().indexOf(w);return `<p class="snip">${a?'…':''}${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+w.length))}</mark>${esc(s.slice(j+w.length))}…</p>`}
 function cover(){const d=data[0];if(!d)return;
- {const [,mm,dd]=d.date.split('-');$('#cmeta').textContent=`${no(d)} · ${mm}.${dd} ${d.dow}`}$('#chero').textContent=hero(d);$('#ckey').textContent=d.key||'';
+ {const [,mm,dd]=d.date.split('-');$('#cmeta').textContent=innerWidth<600?`${no(d)} · ${mm}.${dd} ${d.dow}`:`${no(d)} · ${label(d)} · 수집 ${d.period}`}$('#chero').textContent=hero(d);$('#ckey').textContent=d.key||'';
  $('#cfour').innerHTML=four(d).map((f,i)=>`<li><div class="ic" style="background:${ICS[i]}" aria-label="${i<3?'TOP '+(i+1):'추가'}">${i<3?i+1:'+'}</div><div><div class="c">${esc(f[0])}</div><div class="n">${esc(f[1])}</div><div class="t">${esc(line(d,i,f))}</div></div></li>`).join('');
  $('#copen').href=d.file}
 function card(d){const dd=d.date.split('-')[2];return `<a class="iss" href="${esc(d.file)}"><div class="i-top"><div class="dt" style="background:${pal(d)[0]};color:${pal(d)[1]}"><small>${DOW[d.dow]||''}</small><b>${esc(dd)}</b></div><div><div class="i-meta">${no(d)} · ${esc(label(d))}</div><h3 class="i-hero">${esc(hero(d))}</h3></div></div><ul class="i-sum">${four(d).map((f,i)=>`<li><span class="k">${i<3?'TOP '+(i+1):'+'}</span><span class="c">${esc(f[0])} · <b>${esc(f[1])}</b></span><span class="t">${esc(line(d,i,f))}</span></li>`).join('')}</ul>${d.key?`<p class="i-key">${esc(d.key)}</p>`:''}${q?snip(d):''}</a>`}
