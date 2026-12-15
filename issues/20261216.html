@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko"><head><link rel="icon" data-app href="../icons/icon-192.png?v=2" type="image/png"><link rel="apple-touch-icon" data-app href="../icons/icon-180.png?v=2"><link rel="manifest" data-app href="../manifest.webmanifest"><meta name="apple-mobile-web-app-title" data-app content="FIN UX"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank">
+<style id="site-resp">
+@media(max-width:800px){
+body{background:#F6F8FB!important}
+.wrap{width:100%!important}
+.head,.hero,.key,.four,.sec{margin-left:12px!important;margin-right:12px!important}
+.hero{padding:24px 20px 18px!important}.hh{font-size:24px!important;line-height:1.4!important}.hm{font-size:12px!important}
+.key p{font-size:16px!important}
+.fg,.gal{grid-template-columns:1fr!important}
+.card{padding:16px!important}
+.card.top,.top{flex-direction:column!important;gap:14px!important}
+.top .img{width:100%!important;max-width:380px;margin:0 auto}
+.img svg,.gal svg{width:100%!important;height:auto!important}
+.row,.ux,.brief .it,.bm .it{font-size:15px!important}
+.ttl{font-size:18px!important}
+.foot{padding:18px!important}
+}
+.lk{word-break:break-all}
+.qrb{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border:1px solid #2B6BF3;border-radius:999px;font-size:11px;color:#2B6BF3;background:#fff;cursor:pointer;vertical-align:middle;font-family:inherit;line-height:1.6}
+#sbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;color:#111827;border-bottom:1px solid #E6EAF1;font:14px/1.4 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#sbar a{color:#111827;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;background:#F1F3F7;border-radius:999px;padding:0 14px;font-weight:700;flex:none}
+#sbar a[aria-disabled=true]{opacity:.35;pointer-events:none}
+#sbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;color:#1B2A4A}
+.hero{background:var(--h-bg)!important;color:var(--h-fg)!important;border-radius:0 0 24px 24px!important;margin:0!important}
+.hero .hl{color:var(--h-em)!important;font-weight:800}
+.hero .hm{color:var(--h-sub)!important}
+.hero .hbar{background:var(--h-em)!important;width:28px!important}
+.hero .hh{color:var(--h-fg)!important;font-weight:800!important}
+.hero .hh em{color:var(--h-em)!important}
+.hero .hf{color:var(--h-sub)!important;border-top:1px solid var(--h-line)!important}
+.card.top{display:grid!important;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-items:start}
+.card.top,.gal .card{scroll-margin-top:72px}
+.card.top .thd{grid-column:1/-1;margin-bottom:12px}.card.top .thd .ttl{font-size:19px;margin-top:8px}
+@media(max-width:800px){.card.top{grid-template-columns:minmax(0,1fr)!important}.card.top .img{margin-bottom:14px}}
+.cut .cutgo{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:#2B6BF3}
+.cut .cutlink{position:absolute;inset:0;border-radius:14px;z-index:1}
+.cut:hover{outline:2px solid #2B6BF3}
+#scred{max-width:760px;margin:14px auto 30px;padding:0 14px;font:12px/1.6 "Noto Sans KR",sans-serif;color:#5B6678;text-align:center}
+#scred b{color:#1B2A4A}
+#qrm{position:fixed;inset:0;background:rgba(15,21,34,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+#qrm.on{display:flex}
+#qrm .bx{background:#fff;border-radius:20px;padding:22px;max-width:340px;width:100%;text-align:center;color:#1B2A4A;font-family:inherit}
+#qrm .qr svg{width:100%;height:auto;display:block}
+#qrm .u{font-size:12px;color:#5B6678;word-break:break-all;margin:10px 0 14px}
+#qrm .t{font-size:15px;font-weight:700;margin-bottom:10px}
+#qrm button{min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700;cursor:pointer;font-family:inherit}
+#qrm .cp{background:#E8F0FF;color:#2B6BF3;margin-right:6px}#qrm .cl{background:#1B2A4A;color:#fff}
+</style><style id="site-pal">:root{--h-bg:#2D3A5C;--h-fg:#FFFFFF;--h-sub:#C9D3EA;--h-em:#9EC0FF;--h-line:rgba(255,255,255,.2)}</style><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF1F6;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#1B2A4A;-webkit-font-smoothing:antialiased}
+.wrap{width:760px;margin:0 auto;background:#F6F8FB;padding-top:1px}
+.head{background:#fff;padding:32px 36px 26px;border-bottom:1px solid #E6EAF1}
+.hero{margin:24px 36px 0;border-radius:20px;padding:34px 36px 22px;color:#fff;
+ background:radial-gradient(120% 140% at 85% 80%,#2C4A86 0%,#1E2E52 40%,#171C28 100%)}
+.hl{font-size:15px;font-weight:800;letter-spacing:2px;color:#7FA8F0}
+.hm{font-size:12.5px;color:#C5CCD8;margin-top:10px}
+.hbar{width:64px;height:3px;background:#5B8DEF;border-radius:2px;margin:22px 0 18px}
+.hh{font-size:31px;font-weight:700;line-height:1.42;letter-spacing:-0.6px;color:#F2F4F8}
+.hh em{font-style:normal;color:#7FA8F0}
+.hf{margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;letter-spacing:2px;color:#AEB6C4}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:13px;font-weight:700;letter-spacing:2px;color:#2B6BF3}
+.vol{font-size:12px;color:#8A94A6}
+h1{font-size:28px;font-weight:800;margin-top:10px;letter-spacing:-0.5px}
+.meta{margin-top:8px;font-size:13px;color:#5B6678}
+.meta b{color:#1B2A4A}
+.key{margin:22px 36px 0;background:linear-gradient(135deg,#2B6BF3,#4D8BFF);border-radius:18px;padding:20px 24px;color:#fff}
+.key .lb{font-size:12px;opacity:.85;font-weight:700;letter-spacing:1px}
+.key p{font-size:18px;font-weight:700;margin-top:6px;line-height:1.45}
+.sec{margin:28px 36px 0}
+.sec h2{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec h2 .n{background:#1B2A4A;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px}
+.card{background:#fff;border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:0 1px 2px rgba(27,42,74,.04)}
+.top{display:flex;gap:20px}
+.top .img{width:250px;flex:none}
+.top .txt{flex:1}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-right:4px}
+.t-kr{background:#E8F0FF;color:#2B6BF3}.t-gl{background:#EAF7F1;color:#13945F}.t-cat{background:#F1F3F7;color:#5B6678}
+.ttl{font-size:17px;font-weight:800;margin:8px 0 4px;line-height:1.35}
+.date{font-size:12px;color:#8A94A6}
+.row{margin-top:10px;font-size:13.5px;line-height:1.6}
+.row .k{display:block;font-size:11px;font-weight:700;color:#8A94A6;margin-bottom:2px}
+.ux{background:#F4F8FF;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13.5px;line-height:1.55}
+.ux b{color:#2B6BF3}
+.cap{font-size:10.5px;color:#8A94A6;margin-top:6px;line-height:1.4}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gal .card{margin:0;padding:16px}
+.gal .pt{font-size:13px;font-weight:700;margin-top:8px}
+.brief .it{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #EEF1F6;font-size:13.5px;line-height:1.6}
+.brief .it:last-child{border:none}
+.brief .bt{flex:none;width:62px;font-size:11px;font-weight:800;color:#2B6BF3;padding-top:3px}
+.bm .it{display:flex;gap:12px;padding:10px 0;font-size:14px;line-height:1.6}
+.bm .no{flex:none;width:24px;height:24px;border-radius:50%;background:#2B6BF3;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.lk{display:block;font-size:10px;color:#8A94A6;margin-top:8px;word-break:break-all;text-decoration:none}.lk:before{content:'🔗 ';}
+.foot{margin:28px 0 0;padding:22px 36px 30px;background:#fff;border-top:1px solid #E6EAF1;font-size:11px;color:#8A94A6;line-height:1.7}
+.foot b{color:#5B6678}
+
+.four{margin:22px 36px 0;background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(27,42,74,.04)}
+.four .fh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px}
+.four .fh b{font-size:15px;font-weight:800}
+.four .fh span{font-size:11px;color:#8A94A6}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cut{background:#F4F6FA;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;position:relative}
+.cut .ic{width:64px;height:64px;flex:none}
+.cut .no{position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:800;color:#2B6BF3;background:#E8F0FF;padding:2px 7px;border-radius:10px}
+.cut .c{font-size:10.5px;font-weight:700;color:#5B6678}
+.cut .b{font-size:24px;font-weight:800;color:#2B6BF3;letter-spacing:-0.5px;line-height:1.15;margin-top:2px}
+.cut .b small{font-size:13px;color:#1B2A4A;margin-left:2px}
+.cut .t{font-size:12.5px;font-weight:700;margin-top:3px;line-height:1.35}
+svg text{font-family:'Noto Sans CJK KR',sans-serif}
+</style></head><body><nav id="sbar" aria-label="아카이브 이동"><a href="../index.html" target="_self" aria-label="아카이브 목록">← 목록</a><b>No.04 · 12.16 수</b><a id="sprev" href="#" target="_self" aria-label="이전 호" aria-disabled="true">‹</a><a id="snext" href="#" target="_self" aria-label="다음 호" aria-disabled="true">›</a></nav><div class="wrap">
+
+<div class="hero">
+ <div class="hl">FINANCIAL AI &amp; UX</div>
+ <div class="hm">금융 AI·UX 브리프 &nbsp;|&nbsp; 2026.12.16 WED &nbsp;|&nbsp; 수집 12.09–12.15</div>
+ <div class="hbar"></div>
+ <div class="hh">고객이 쓰던 <em>AI 비서</em>가 계좌에 연결되고,<br>결제 승인은 여전히 <em>은행 앱</em>에서.</div>
+ <div class="hf">THE FINANCIAL EXPERIENCE REVIEW · ISSUE 04</div>
+</div>
+
+<div class="four" id="four"><div class="fh"><b>이번 호 4컷 요약</b><span>2026.12.16 · 수집 12.09~12.15</span></div><div class="fg"><div class="cut"><svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff"/><rect x="12" y="16" width="26" height="18" rx="6" fill="#2B6BF3"/><path d="M18 34l-3 6 8-6" fill="#2B6BF3"/><circle cx="20" cy="25" r="2" fill="#fff"/><circle cx="25" cy="25" r="2" fill="#fff"/><circle cx="30" cy="25" r="2" fill="#fff"/><rect x="34" y="30" width="18" height="24" rx="4" fill="none" stroke="#1B2A4A" stroke-width="2.5"/><path d="M38 42l3 3 6-6" fill="none" stroke="#1B2A4A" stroke-width="2.5"/></svg><div><div class="c">해외 · 에이전트 연결</div><div class="b">3가지<small>권한</small></div><div class="t">브라질 누뱅크, 외부 AI 연결<br>정보·Pix 준비·둘 다 중 선택</div></div><span class="no">TOP 1</span></div><div class="cut"><svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff"/><rect x="14" y="14" width="22" height="28" rx="3" fill="none" stroke="#1B2A4A" stroke-width="2.5"/><path d="M19 22h12M19 28h8M19 34h10" stroke="#9DB9F7" stroke-width="2.5"/><rect x="34" y="30" width="18" height="22" rx="4" fill="#2B6BF3"/><rect x="39" y="36" width="8" height="7" rx="1.5" fill="#fff"/><path d="M40 36v-3a3 3 0 016 0v3" fill="none" stroke="#fff" stroke-width="2"/></svg><div><div class="c">해외 · 에이전트 결제</div><div class="b">AI 단독<small>실행 불가</small></div><div class="t">에스토니아 LHV, AI는 초안까지<br>실행은 고객 강력 인증</div></div><span class="no">TOP 2</span></div><div class="cut"><svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M32 50s-16-9-16-21a8 8 0 0116-3 8 8 0 0116 3c0 12-16 21-16 21z" fill="#2B6BF3"/><path d="M20 32h7l3-5 4 9 3-4h7" fill="none" stroke="#fff" stroke-width="2.2"/></svg><div><div class="c">헬스·확장 · 앱 개편</div><div class="b">$119<small>검사</small></div><div class="t">애플 건강 앱 개편<br>AI 인사이트·검사 예약</div></div><span class="no">TOP 3</span></div><div class="cut"><svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff"/><rect x="14" y="36" width="8" height="14" rx="2" fill="#9DB9F7"/><rect x="28" y="22" width="8" height="28" rx="2" fill="#2B6BF3"/><rect x="42" y="42" width="8" height="8" rx="2" fill="#1B2A4A"/><path d="M12 52h40" stroke="#1B2A4A" stroke-width="2"/></svg><div><div class="c">해외 · 소비자 조사</div><div class="b">4~20%<small></small></div><div class="t">비자 조사, 승인 없이<br>AI 결제 맡기겠다는 응답</div></div><span class="no">그림 ②</span></div></div></div>
+<div class="key"><div class="lb">이번 호 핵심 한 줄</div>
+<p>은행이 자체 챗봇 대신 고객이 이미 쓰는 AI를 계좌에 연결하기 시작했습니다. 누뱅크와 LHV 모두 AI는 결제를 ‘준비’까지만 하고, 실행은 고객이 은행 앱에서 직접 승인합니다.</p></div>
+
+<!-- TOP 3 -->
+<div class="sec"><h2>TOP 3 <span class="n">화면 포함</span></h2>
+
+<div class="card top" id="top1"><div class="thd"><span class="tag t-gl">해외 · 브라질</span><span class="tag t-cat">AI 에이전트 · 결제</span>
+  <div class="ttl">Nubank, 외부 AI 비서를 계좌에 연결하는 ‘Nubank for Agents’</div>
+  <div class="date">2026.12.14</div></div>
+ <div class="img">
+ <svg viewBox="0 0 250 300" width="250" height="300">
+  <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
+  <rect x="10" y="10" width="150" height="20" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="85" y="24" font-size="10" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
+  <text x="20" y="52" font-size="11" font-weight="700" fill="#8A94A6">① 외부 AI 연결 (예: ChatGPT)</text>
+  <rect x="20" y="60" width="210" height="34" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="32" y="82" font-size="11" fill="#1B2A4A">“이 선물, Pix로 결제 준비해 줘”</text>
+  <text x="20" y="116" font-size="11" font-weight="700" fill="#8A94A6">② 앱에서 권한 고르기</text>
+  <rect x="20" y="124" width="66" height="30" rx="8" fill="#E8F0FF" stroke="#2B6BF3"/><text x="53" y="143" font-size="10" fill="#1B2A4A" text-anchor="middle">정보 보기</text>
+  <rect x="92" y="124" width="66" height="30" rx="8" fill="#E8F0FF" stroke="#2B6BF3"/><text x="125" y="143" font-size="10" fill="#1B2A4A" text-anchor="middle">Pix 준비</text>
+  <rect x="164" y="124" width="66" height="30" rx="8" fill="#2B6BF3"/><text x="197" y="143" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">둘 다</text>
+  <path d="M125 160 L125 174" stroke="#2B6BF3" stroke-width="2"/><path d="M119 169 L125 176 L131 169" fill="none" stroke="#2B6BF3" stroke-width="2"/>
+  <text x="20" y="194" font-size="11" font-weight="700" fill="#2B6BF3">③ 누뱅크 앱에서 건별 승인</text>
+  <rect x="20" y="202" width="210" height="50" rx="10" fill="#fff" stroke="#2B6BF3"/>
+  <text x="32" y="222" font-size="10.5" fill="#8A94A6">가맹점 · 금액 확인</text>
+  <text x="32" y="240" font-size="12" font-weight="700" fill="#1B2A4A">결제 승인</text>
+  <rect x="160" y="216" width="58" height="24" rx="12" fill="#2B6BF3"/><text x="189" y="232" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">승인</text>
+  <rect x="20" y="260" width="210" height="30" rx="10" fill="#1B2A4A"/>
+  <text x="125" y="279" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">AI 혼자서는 결제 완료 불가</text>
+ </svg>
+ <div class="cap">[재구성] 근거: Nubank 뉴스룸(12.14) · 실제 화면 아님</div>
+ </div>
+ <div class="txt">
+  
+  <div class="row"><span class="k">변화</span>ChatGPT 같은 외부 AI 플랫폼을 누뱅크 계좌에 연결해 잔액·거래·명세서·구매내역·카드 한도를 조회하고, 참여 온라인 가맹점의 Pix 결제를 준비할 수 있습니다. 고객은 앱에서 정보 조회, Pix 결제 준비, 둘 다 중 권한을 고르고, 결제마다 가맹점과 금액을 확인해 앱에서 직접 승인합니다. 브라질 일부 Croma·Ultravioleta 고객부터 순차 제공하고, 나머지는 대기 신청을 받습니다.</div>
+  <div class="ux"><b>UX 시사점</b> 권한을 ‘조회’와 ‘실행 준비’로 나눠 고객이 직접 고르게 한 점이 핵심입니다. 보험 앱에서도 외부 AI에 ‘보장 조회만’ 허용하는 단계부터 설계할 수 있습니다.</div><a class="lk" href="https://nu.com/en/newsroom/company/nubank-customers-can-now-use-ai-agents-to-check-their-accounts-and-prepare-online-payments">nu.com/en/newsroom/company/nubank-customers-can-now-use-ai-agents-to-check-their-accounts-and-prepare-online-payments</a>
+ </div>
+</div>
+
+<div class="card top" id="top2"><div class="thd"><span class="tag t-gl">해외 · 에스토니아</span><span class="tag t-cat">에이전트 결제 · 투자</span>
+  <div class="ttl">LHV, 고객의 AI 비서로 결제·증권 주문 ‘준비’ 허용</div>
+  <div class="date">2026.12.10</div></div>
+ <div class="img">
+ <svg viewBox="0 0 250 300" width="250" height="300">
+  <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
+  <rect x="10" y="10" width="150" height="20" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="85" y="24" font-size="10" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
+  <rect x="20" y="44" width="210" height="58" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="32" y="64" font-size="10" fill="#8A94A6">고객의 AI 비서 (Claude·ChatGPT·Cursor 등)</text>
+  <text x="32" y="86" font-size="11.5" font-weight="700" fill="#1B2A4A">미납 청구서 결제 초안 작성</text>
+  <path d="M125 104 L125 118" stroke="#2B6BF3" stroke-width="2"/><path d="M119 113 L125 120 L131 113" fill="none" stroke="#2B6BF3" stroke-width="2"/>
+  <rect x="20" y="124" width="210" height="58" rx="10" fill="#fff" stroke="#2B6BF3"/>
+  <text x="32" y="144" font-size="10" fill="#8A94A6">링크 → LHV 앱·인터넷뱅킹</text>
+  <text x="32" y="166" font-size="11.5" font-weight="700" fill="#1B2A4A">내용이 미리 채워진 결제 화면</text>
+  <path d="M125 184 L125 198" stroke="#2B6BF3" stroke-width="2"/><path d="M119 193 L125 200 L131 193" fill="none" stroke="#2B6BF3" stroke-width="2"/>
+  <rect x="20" y="204" width="210" height="44" rx="10" fill="#2B6BF3"/>
+  <text x="125" y="231" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">고객이 강력 인증으로 승인</text>
+  <rect x="20" y="256" width="210" height="34" rx="10" fill="#fff" stroke="#C9D1DE" stroke-dasharray="4 3"/>
+  <text x="125" y="277" font-size="10.5" fill="#5B6678" text-anchor="middle">모든 제안에 유효기한 · 투자 조언은 하지 않음</text>
+ </svg>
+ <div class="cap">[재구성] 근거: LHV 보도자료(Open Banking Expo, 12.10) · 실제 화면 아님</div>
+ </div>
+ <div class="txt">
+  
+  <div class="row"><span class="k">변화</span>MCP 연결(LHV AI)을 넓혀 고객이 쓰는 Claude·ChatGPT·Cursor 등 AI 비서가 계좌 정보를 읽고 결제와 주식·채권·암호자산 주문을 준비할 수 있게 했습니다. AI는 실행할 수 없고, 결제 요청은 내용이 채워진 LHV 앱 화면 링크로 돌아오며 고객이 강력 인증으로 승인합니다. 모든 제안에는 유효기한이 있습니다.</div>
+  <div class="ux"><b>UX 시사점</b> ‘AI 초안 → 미리 채운 화면 → 본인 인증’ 구조는 보험료 납입, 청구 서류 제출, 계약 변경에도 그대로 옮길 수 있습니다. 초안에 유효기한을 보여 주면 오래된 요청이 실행되는 일을 막을 수 있습니다.</div><a class="lk" href="https://www.openbankingexpo.com/news/estonian-bank-lhv-launches-agentic-payments-and-investing/">www.openbankingexpo.com/news/estonian-bank-lhv-launches-agentic-payments-and-investing/</a>
+ </div>
+</div>
+
+<div class="card top" id="top3"><div class="thd"><span class="tag t-gl">해외 · 미국</span><span class="tag t-cat">헬스·확장 · 앱 개편</span>
+  <div class="ttl">애플, AI 인사이트 담은 건강 앱 전면 개편 (iOS 27.3)</div>
+  <div class="date">2026.12.14</div></div>
+ <div class="img">
+ <svg viewBox="0 0 250 300" width="250" height="300">
+  <rect width="250" height="300" rx="14" fill="#F4F6FA"/>
+  <rect x="10" y="10" width="150" height="20" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="85" y="24" font-size="10" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
+  <rect x="45" y="40" width="160" height="252" rx="18" fill="#fff" stroke="#C9D1DE"/>
+  <rect x="56" y="52" width="66" height="24" rx="12" fill="#2B6BF3"/><text x="89" y="68" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">Insights</text>
+  <rect x="128" y="52" width="66" height="24" rx="12" fill="#F1F3F7"/><text x="161" y="68" font-size="10" fill="#1B2A4A" text-anchor="middle">Longevity</text>
+  <rect x="56" y="86" width="138" height="58" rx="10" fill="#E8F0FF"/>
+  <text x="66" y="104" font-size="9.5" fill="#5B6678">AI 요약 (하루 중 갱신)</text>
+  <text x="66" y="122" font-size="10" fill="#1B2A4A">심장·수면·준비도·운동</text>
+  <text x="66" y="136" font-size="10" fill="#1B2A4A">맞춤 추천·관련 글</text>
+  <rect x="56" y="152" width="66" height="54" rx="10" fill="#EAF7F1"/><text x="89" y="174" font-size="9.5" fill="#1B2A4A" text-anchor="middle">Health</text><text x="89" y="190" font-size="9.5" fill="#1B2A4A" text-anchor="middle">Age</text>
+  <rect x="128" y="152" width="66" height="54" rx="10" fill="#EAF7F1"/><text x="161" y="174" font-size="9.5" fill="#1B2A4A" text-anchor="middle">카메라·워치</text><text x="161" y="190" font-size="9.5" fill="#1B2A4A" text-anchor="middle">신체 기능 테스트</text>
+  <rect x="56" y="214" width="138" height="34" rx="10" fill="#F1F3F7"/><text x="125" y="235" font-size="9.5" fill="#1B2A4A" text-anchor="middle">검사 결과 추가</text>
+  <rect x="56" y="256" width="138" height="26" rx="13" fill="#1B2A4A"/><text x="125" y="273" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">$119 검사 · Quest 약 2,000곳</text>
+ </svg>
+ <div class="cap">[재구성] 근거: Engadget·Becker’s(12.14) 보도 · 실제 화면 아님</div>
+ </div>
+ <div class="txt">
+  
+  <div class="row"><span class="k">변화</span>Apple Intelligence가 심장·수면·준비도·운동·생체 신호를 하루 중 요약하는 ‘Insights’ 탭과, 장기 데이터를 보는 ‘Longevity’ 탭을 새로 넣었습니다. 애플워치 지표로 ‘Health Age’를 보여 주고, 아이폰 카메라·워치로 유연성·근력·균형 등을 측정합니다. 미국에서는 앱에서 $119 검사 패널을 구매해 Quest Diagnostics 약 2,000곳에 예약할 수 있습니다.</div>
+  <div class="ux"><b>금융 서비스 시사점</b> 데이터를 나열하지 않고 ‘요약 + 추천 + 예약’까지 한 흐름으로 묶었습니다. 보험 앱 건강관리 탭도 걸음 수·검진 기록을 요약 카드로 보여 주고 검진 예약까지 바로 이어지게 설계할 수 있습니다.</div><a class="lk" href="https://engadget.com/2345672/apples-redesigned-health-app-is-here-as-ios-273-goes-live">engadget.com/2345672/apples-redesigned-health-app-is-here-as-ios-273-goes-live</a><a class="lk" href="https://beckershospitalreview.com/healthcare-information-technology/disruptors/apple-rolls-out-ai-powered-health-app-adds-lab-test-purchasing">beckershospitalreview.com/healthcare-information-technology/disruptors/apple-rolls-out-ai-powered-health-app-adds-lab-test-purchasing</a>
+ </div>
+</div>
+</div>
+
+<!-- GALLERY -->
+<div class="sec"><h2>한눈에 보는 그림</h2>
+<div class="gal">
+ <div class="card" id="fig1">
+ <svg viewBox="0 0 300 170" width="100%">
+  <rect width="300" height="170" rx="12" fill="#F4F6FA"/>
+  <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 실제 화면 아님</text>
+  <text x="14" y="46" font-size="11" font-weight="700" fill="#1B2A4A">영국 은행 계좌 → Claude (오픈뱅킹)</text>
+  <rect x="12" y="58" width="82" height="58" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="53" y="82" font-size="10" font-weight="700" fill="#1B2A4A" text-anchor="middle">내 은행 앱</text><text x="53" y="98" font-size="9" fill="#8A94A6" text-anchor="middle">접근 승인</text>
+  <path d="M96 87 L110 87" stroke="#2B6BF3" stroke-width="2"/><path d="M105 82 L111 87 L105 92" fill="none" stroke="#2B6BF3" stroke-width="2"/>
+  <rect x="112" y="58" width="82" height="58" rx="10" fill="#fff" stroke="#2B6BF3"/>
+  <text x="153" y="82" font-size="10" font-weight="800" fill="#2B6BF3" text-anchor="middle">읽기 전용</text><text x="153" y="98" font-size="9" fill="#8A94A6" text-anchor="middle">언제든 해제</text>
+  <path d="M196 87 L210 87" stroke="#2B6BF3" stroke-width="2"/><path d="M205 82 L211 87 L205 92" fill="none" stroke="#2B6BF3" stroke-width="2"/>
+  <rect x="212" y="58" width="78" height="58" rx="10" fill="#fff" stroke="#C9D1DE"/>
+  <text x="251" y="80" font-size="9.5" fill="#1B2A4A" text-anchor="middle">구독 찾기</text><text x="251" y="94" font-size="9.5" fill="#1B2A4A" text-anchor="middle">항목별 지출</text><text x="251" y="108" font-size="9.5" fill="#1B2A4A" text-anchor="middle">예산 짜기</text>
+  <text x="150" y="146" font-size="9.5" fill="#5B6678" text-anchor="middle">대화로 묻고 답을 받는 구조 · 12.10 출시</text>
+ </svg>
+ <div class="pt">TrueLayer for Agents: 계좌 데이터를 AI 대화창으로</div>
+ <div class="cap">[재구성] 근거: FF News(12.15)</div><a class="lk" href="https://ffnews.com/news/truelayer-brings-open-banking-to-ai-agents-in-europe-for-the-first-time-e945b50f">ffnews.com/news/truelayer-brings-open-banking-to-ai-agents-in-europe-for-the-first-time-e945b50f</a>
+ </div>
+
+ <div class="card" id="fig2">
+ <svg viewBox="0 0 300 170" width="100%">
+  <rect width="300" height="170" rx="12" fill="#F4F6FA"/>
+  <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 수치 카드</text>
+  <text x="14" y="46" font-size="11" font-weight="700" fill="#1B2A4A">“승인 없이 AI가 결제해도 된다” (비자 조사)</text>
+  <text x="14" y="76" font-size="10" fill="#1B2A4A">인도</text><rect x="60" y="66" width="140" height="14" rx="7" fill="#2B6BF3"/><text x="208" y="77" font-size="11" font-weight="800" fill="#2B6BF3">20%</text>
+  <text x="14" y="102" font-size="10" fill="#1B2A4A">호주</text><rect x="60" y="92" width="35" height="14" rx="7" fill="#4D8BFF"/><text x="103" y="103" font-size="11" font-weight="800" fill="#2B6BF3">5%</text>
+  <text x="14" y="128" font-size="10" fill="#1B2A4A">일본</text><rect x="60" y="118" width="28" height="14" rx="7" fill="#9DB9F7"/><text x="96" y="129" font-size="11" font-weight="800" fill="#2B6BF3">4%</text>
+  <text x="14" y="156" font-size="9" fill="#8A94A6">3개국 3,144명 응답 · 연말 쇼핑 AI 활용 의향 53~93%</text>
+ </svg>
+ <div class="pt">AI 쇼핑은 OK, 결제 승인은 내가</div>
+ <div class="cap">[재구성] 근거: TechNode Global(12.10)</div><a class="lk" href="https://technode.global/2026/12/10/only-few-australian-indian-japanese-shoppers-let-ai-pay-without-approval-visa/">technode.global/2026/12/10/only-few-australian-indian-japanese-shoppers-let-ai-pay-without-approval-visa/</a>
+ </div>
+
+ <div class="card" id="fig3">
+ <svg viewBox="0 0 300 150" width="100%">
+  <rect width="300" height="150" rx="12" fill="#F4F6FA"/>
+  <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 비교표</text>
+  <text x="14" y="46" font-size="11" font-weight="700" fill="#1B2A4A">이번 주 3곳: AI가 하는 일 vs 고객이 하는 일</text>
+  <g font-size="9.5">
+  <text x="14" y="70" font-weight="800" fill="#8A94A6">회사</text><text x="92" y="70" font-weight="800" fill="#8A94A6">AI 역할</text><text x="200" y="70" font-weight="800" fill="#8A94A6">최종 단계</text>
+  <path d="M12 76 H288" stroke="#D5DBE6"/>
+  <text x="14" y="94" font-weight="700" fill="#1B2A4A">Nubank</text><text x="92" y="94" fill="#1B2A4A">조회 · Pix 준비</text><text x="200" y="94" fill="#2B6BF3" font-weight="700">앱에서 건별 승인</text>
+  <text x="14" y="116" font-weight="700" fill="#1B2A4A">LHV</text><text x="92" y="116" fill="#1B2A4A">결제·주문 초안</text><text x="200" y="116" fill="#2B6BF3" font-weight="700">강력 인증 승인</text>
+  <text x="14" y="138" font-weight="700" fill="#1B2A4A">TrueLayer</text><text x="92" y="138" fill="#1B2A4A">데이터 조회</text><text x="200" y="138" fill="#2B6BF3" font-weight="700">은행 앱 접근 승인</text>
+  </g>
+ </svg>
+ <div class="pt">공통점: 실행 버튼은 은행 앱 안에</div>
+ <div class="cap">[재구성] 근거: Nubank(12.14) · LHV(12.10) · FF News(12.15)</div><a class="lk" href="https://nu-mcp.nubank.com.br/?lang=en">nu-mcp.nubank.com.br/?lang=en</a>
+ </div>
+
+ <div class="card" id="fig4">
+ <svg viewBox="0 0 300 150" width="100%">
+  <rect width="300" height="150" rx="12" fill="#F4F6FA"/>
+  <rect x="8" y="8" width="132" height="18" rx="9" fill="#fff" stroke="#C9D1DE"/><text x="74" y="21" font-size="9" fill="#8A94A6" text-anchor="middle">재구성 이미지 · 수치 카드</text>
+  <text x="14" y="46" font-size="11" font-weight="700" fill="#1B2A4A">국내 은행 앱의 대화형 AI</text>
+  <text x="14" y="96" font-size="40" font-weight="800" fill="#2B6BF3">약 50</text>
+  <text x="132" y="96" font-size="12" font-weight="700" fill="#1B2A4A">개 업무를 대화로</text>
+  <text x="14" y="122" font-size="10" fill="#5B6678">신한 슈퍼SOL AI 에이전트 · 은행·증권·카드·라이프 연결</text>
+  <text x="14" y="138" font-size="10" fill="#5B6678">카카오뱅크 AI 이체는 최종 확인 화면 후 실행</text>
+ </svg>
+ <div class="pt">국내: 메뉴 찾기 대신 대화창 하나로</div>
+ <div class="cap">[재구성] 근거: 디지털타임스(12.15)</div><a class="lk" href="https://www.dt.co.kr/article/12100662">www.dt.co.kr/article/12100662</a>
+ </div>
+</div></div>
+
+<!-- BRIEF -->
+<div class="sec brief"><h2>영역별 브리프</h2><div class="card" style="padding:8px 20px">
+ <div class="it"><span class="bt">AI · 국내</span><div>국내 은행 앱도 메뉴 대신 대화창으로 모이고 있습니다. 카카오뱅크는 검색·금융계산기·AI 이체·상담을 한 대화창에 모았고, 11월에는 예약이체 등록·취소와, 최근 3개월 이체 내역을 분석해 매달 반복하는 송금을 먼저 추천하는 기능을 더했습니다. 신한 슈퍼SOL은 대화로 약 50개 업무를 처리합니다.<a class="lk" href="https://www.dt.co.kr/article/12100662">www.dt.co.kr/article/12100662</a></div></div>
+ <div class="it"><span class="bt">오픈뱅킹<br>해외</span><div>영국 TrueLayer가 12.10 ‘TrueLayer for Agents’를 내놨습니다. 영국 주요 은행 계좌를 Claude에 읽기 전용으로 연결해 구독 찾기, 항목별 지출 계산, 예산 짜기를 대화로 할 수 있고, 접근은 은행 앱에서 승인하고 언제든 해제합니다.<a class="lk" href="https://ffnews.com/news/truelayer-brings-open-banking-to-ai-agents-in-europe-for-the-first-time-e945b50f">ffnews.com/news/truelayer-brings-open-banking-to-ai-agents-in-europe-for-the-first-time-e945b50f</a></div></div>
+ <div class="it"><span class="bt">결제 · 해외</span><div>비자의 연말 소비 조사(호주·인도·일본 3,144명)에서 AI 쇼핑 에이전트가 승인 없이 결제해도 된다는 응답은 인도 20%, 호주 5%, 일본 4%에 그쳤습니다. 연말 쇼핑에 AI 활용 의향이 있다는 응답은 인도 93%, 호주 63%, 일본 53%였습니다.<a class="lk" href="https://technode.global/2026/12/10/only-few-australian-indian-japanese-shoppers-let-ai-pay-without-approval-visa/">technode.global/2026/12/10/only-few-australian-indian-japanese-shoppers-let-ai-pay-without-approval-visa/</a></div></div>
+ <div class="it"><span class="bt">보험 · 해외</span><div>보험연구원 보고서가 일본 손보사의 피지컬 AI 대응을 정리했습니다(보험저널 12.15 보도). 도쿄해상일동화재는 11월부터 바퀴형·사족보행·휴머노이드 등 자율이동형 로봇 전용 ‘AI 로봇 보험’을 제공하며, 수리·교체비, 제3자 배상, 대체 인력 인건비·대체 로봇 임차비를 보장하고 사이버 사고는 제외합니다.<a class="lk" href="https://www.insjournal.co.kr/news/articleView.html?idxno=34469">www.insjournal.co.kr/news/articleView.html?idxno=34469</a></div></div>
+</div></div>
+
+<!-- BENCH -->
+<div class="sec bm"><h2>이번 호 벤치마킹 포인트</h2><div class="card" style="padding:12px 20px">
+ <div class="it"><span class="no">1</span><div><b>권한은 고객이 토글로:</b> 외부 AI 연결 화면에 ‘조회만’, ‘납입·청구 준비까지’를 따로 켜고 끄는 스위치를 두고, 연결 해제 버튼을 같은 화면에 둡니다.</div></div>
+ <div class="it"><span class="no">2</span><div><b>미리 채운 화면 + 유효기한:</b> AI가 만든 요청은 내용이 채워진 확인 화면으로 열리게 하고, ‘이 요청은 언제까지 유효’ 문구를 함께 보여 줍니다.</div></div>
+ <div class="it"><span class="no">3</span><div><b>건강 데이터는 요약 다음에 행동:</b> 보험 앱 건강관리 탭에서 지표를 나열하지 말고 ‘오늘의 요약 카드 → 검진 예약’처럼 다음 행동 버튼까지 이어 줍니다.</div></div>
+</div></div>
+
+<div class="foot">
+ <b>출처</b> (각 항목 아래 링크는 사외망에서 확인용)<br>
+ Nubank for Agents · Nubank 뉴스룸 2026.12.14 &nbsp;·&nbsp; LHV 에이전트 결제 · Open Banking Expo(LHV 보도자료) 2026.12.10 &nbsp;·&nbsp; 애플 건강 앱 개편 · Engadget·Becker’s 2026.12.14 &nbsp;·&nbsp; TrueLayer for Agents · FF News 2026.12.15 &nbsp;·&nbsp; 비자 연말 소비 조사 · TechNode Global 2026.12.10 &nbsp;·&nbsp; 국내 은행 대화형 AI · 디지털타임스 2026.12.15 &nbsp;·&nbsp; 일본 AI 로봇 보험 · 보험저널 2026.12.15<br><br>
+ <b>화면 확보 현황</b> 실제 캡처 0 · 사용자 제공 0 · 재구성 7 (Chrome 미연결) · 팩트체크: 10건 원문 대조 완료(수정 4건)<br>
+ 재구성 이미지는 보도로 확인된 요소만 그린 설명용 그림이며, 실제 앱 화면이 아닙니다. 기사 내용은 요약이며 사내 참고용으로만 사용합니다.
+</div>
+</div><p id="scred"><b>FinUXLab.ai</b>가 자동으로 수집·요약하고 원문과 대조해 생성한 브리핑입니다 · 재구성 그림은 실제 앱 화면이 아닙니다</p><div id="qrm" role="dialog" aria-modal="true" aria-label="원문 QR"><div class="bx"><div class="t">휴대폰 카메라로 스캔하세요</div><div class="qr" id="qrv"></div><div class="u" id="qru"></div><button class="cp" type="button" id="qrc">링크 복사</button><button class="cl" type="button" id="qrx">닫기</button></div></div>
+<script src="qrcode.js"></script>
+<script>
+{
+const m=document.getElementById('qrm');
+function show(u){try{const q=qrcode(0,'M');q.addData(u);q.make();document.getElementById('qrv').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){document.getElementById('qrv').textContent='QR을 만들 수 없습니다'}document.getElementById('qru').textContent=u;m.classList.add('on')}
+document.querySelectorAll('a[href^="http"]').forEach(a=>{const b=document.createElement('button');b.type='button';b.className='qrb';b.textContent='QR';b.setAttribute('aria-label','원문 QR 보기');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(a.href)});a.after(b)});
+document.getElementById('qrx').addEventListener('click',()=>m.classList.remove('on'));
+m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('on')});
+document.getElementById('qrc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('qru').textContent);e.target.textContent='복사됨'}catch(_){e.target.textContent='길게 눌러 복사'}setTimeout(()=>e.target.textContent='링크 복사',1500)});
+}
+</script><script id="site-cut">
+{
+const C='①②③④⑤⑥⑦⑧⑨';
+document.querySelectorAll('.cut').forEach(c=>{const b=(c.querySelector('.no')||{}).textContent||'';let id='';
+ const t=b.match(/TOP\s*(\d)/);if(t)id='top'+t[1];else{const i=[...b].findIndex(ch=>C.includes(ch));if(i>=0)id='fig'+(C.indexOf(b[i])+1)}
+ const box=id&&document.getElementById(id);const a=box&&box.querySelector('a[href^="http"]');if(!a)return;
+ const l=document.createElement('a');l.className='cutlink';l.href=a.href;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label','원문 기사 열기');c.appendChild(l);
+ const g=document.createElement('span');g.className='cutgo';g.textContent='원문 기사 ›';const tx=c.querySelector('.t');if(tx)tx.after(g)});
+}
+</script><script>
+{
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#sbar a');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(a.getAttribute('aria-disabled')!=='true')location.href=a.getAttribute('href')},true);
+const id=location.pathname.split('/').pop().replace('.html','');
+fetch('../issues.json').then(r=>r.json()).then(L=>{L.sort((a,b)=>b.id.localeCompare(a.id));const i=L.findIndex(x=>x.id===id);
+const set=(el,x)=>{if(!x)return;el.href='../'+x.file;el.setAttribute('aria-disabled','false')};
+set(document.getElementById('sprev'),L[i+1]);set(document.getElementById('snext'),L[i-1])}).catch(()=>{});
+}
+</script><style id="site-focus">.card.hit{outline:3px solid #2B6BF3!important;outline-offset:3px;box-shadow:0 0 0 10px rgba(43,107,243,.14)!important;animation:hit 1s ease 2}@keyframes hit{50%{box-shadow:0 0 0 18px rgba(43,107,243,.04)}}@media(prefers-reduced-motion:reduce){.card.hit{animation:none}}</style>
+<script id="site-focus-js">
+{
+let id=location.hash.slice(1);try{if(!id)id=sessionStorage.getItem('focus')||'';sessionStorage.removeItem('focus')}catch(_){}
+const el=id&&document.getElementById(id);
+if(el){el.tabIndex=-1;el.classList.add('hit');const go=()=>{el.focus({preventScroll:true});el.scrollIntoView({block:'start'})};go();addEventListener('load',()=>setTimeout(go,60));
+setTimeout(()=>addEventListener('pointerdown',()=>el.classList.remove('hit'),{once:true}),600)}
+}
+</script><style id="site-like">.like{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2B6BF3;background:#fff;color:#2B6BF3;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}.like svg{width:18px;height:18px}.like[aria-pressed=true]{background:#2B6BF3;color:#fff}.like[aria-pressed=true] svg{fill:currentColor}</style>
+<script id="site-like-js">
+{
+const id=location.pathname.split('/').pop().replace('.html',''),C='①②③④⑤⑥⑦⑧⑨',K='like:'+id;
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+function put(box){if(!box||box.querySelector('.like'))return;const b=document.createElement('button');b.type='button';b.className='like';
+ const set=()=>{const on=!!S[box.id];b.setAttribute('aria-pressed',on);b.innerHTML=IC+(on?'관심있어요 표시함':'관심있어요')};set();
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();S[box.id]=!S[box.id];try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}set()});
+ box.appendChild(b)}
+[...document.querySelectorAll('.cut')].slice(0,4).forEach(c=>{const t=((c.querySelector('.no')||{}).textContent||'');let x='';const m=t.match(/TOP\s*(\d)/);
+ if(m)x='top'+m[1];else{const i=[...t].findIndex(ch=>C.includes(ch));if(i>=0)x='fig'+(C.indexOf(t[i])+1)}put(x&&document.getElementById(x))});
+}
+</script></body></html>
