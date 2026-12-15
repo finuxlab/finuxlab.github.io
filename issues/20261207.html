@@ -358,4 +358,17 @@ const el=id&&document.getElementById(id);
 if(el){el.tabIndex=-1;el.classList.add('hit');const go=()=>{el.focus({preventScroll:true});el.scrollIntoView({block:'start'})};go();addEventListener('load',()=>setTimeout(go,60));
 setTimeout(()=>addEventListener('pointerdown',()=>el.classList.remove('hit'),{once:true}),600)}
 }
+</script><style id="site-like">.like{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2B6BF3;background:#fff;color:#2B6BF3;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}.like svg{width:18px;height:18px}.like[aria-pressed=true]{background:#2B6BF3;color:#fff}.like[aria-pressed=true] svg{fill:currentColor}</style>
+<script id="site-like-js">
+{
+const id=location.pathname.split('/').pop().replace('.html',''),C='①②③④⑤⑥⑦⑧⑨',K='like:'+id;
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+function put(box){if(!box||box.querySelector('.like'))return;const b=document.createElement('button');b.type='button';b.className='like';
+ const set=()=>{const on=!!S[box.id];b.setAttribute('aria-pressed',on);b.innerHTML=IC+(on?'관심있어요 표시함':'관심있어요')};set();
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();S[box.id]=!S[box.id];try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}set()});
+ box.appendChild(b)}
+[...document.querySelectorAll('.cut')].slice(0,4).forEach(c=>{const t=((c.querySelector('.no')||{}).textContent||'');let x='';const m=t.match(/TOP\s*(\d)/);
+ if(m)x='top'+m[1];else{const i=[...t].findIndex(ch=>C.includes(ch));if(i>=0)x='fig'+(C.indexOf(t[i])+1)}put(x&&document.getElementById(x))});
+}
 </script></body></html>
